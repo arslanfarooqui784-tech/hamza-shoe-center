@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.hamzashoecenter.dukaan",
+        "sha256_cert_fingerprints": ["76:AB:AE:57:72:45:D0:A3:7B:55:B3:EA:9E:53:69:5A:F3:A0:4B:77:CA:3A:B2:44:31:45:2E:A5:B4:E7:18:10"]
+      }
+    }]
