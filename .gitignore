@@ -1,0 +1,10 @@
+# Never commit signing keys or key info
+*.jks
+*.keystore
+signing-key-info.txt
+certification.txt
+# Build outputs (attach APKs to GitHub Releases instead)
+*.apk
+*.aab
+# Backups that may contain shop data
+*backup*.json

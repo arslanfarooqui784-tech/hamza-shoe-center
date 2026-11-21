@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hamza Shoe Center — Dukaan Manager</title>
+<meta name="theme-color" content="#5C1020">
+<meta name="description" content="Hamza Shoe Center ka stock, billing, udhaar, kharcha aur profit-loss app">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--m:#5C1020;--m2:#7a1a2e;--g:#D4AF5A;--g2:#f5ead0;--bg:#faf6ef;--ink:#2a1a1d;--mut:#7d6d70;--ok:#1f7a4d;--bad:#b3261e;--line:#e8dccb;--card:#fff}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:5;background:var(--m);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brand{font-weight:800;letter-spacing:.05em;font-size:15px;line-height:1.15}.brand small{display:block;font-weight:600;color:var(--g);font-size:11px;letter-spacing:.14em}
+main{padding:14px 14px 100px;max-width:1100px;margin:0 auto}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom a{flex:1;text-align:center;padding:8px 2px 9px;font-size:12px;color:var(--mut);text-decoration:none;font-weight:700}
+nav.bottom a .i{display:block;font-size:22px;line-height:1.15}
+nav.bottom a.on{color:var(--m)}
+nav.bottom a.bill .i{background:var(--m);color:var(--g);border-radius:50%;width:50px;height:50px;line-height:50px;margin:-24px auto 2px;box-shadow:0 4px 14px rgba(92,16,32,.4);border:3px solid #fff}
+@media(min-width:900px){nav.bottom{top:0;right:auto;width:96px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:76px}nav.bottom a{flex:none;padding:14px 4px}nav.bottom a.bill .i{margin:0 auto 2px}header.top{padding-left:112px}main{padding-left:120px;padding-bottom:30px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.stat b{display:block;font-size:21px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat span{font-size:13px;color:var(--mut)}
+.stat.hero{background:var(--m);border-color:var(--m)}.stat.hero b{color:var(--g)}.stat.hero span{color:#f1dfe3}
+h2{font-size:20px;margin:4px 0 12px;color:var(--m)}h3{font-size:17px;margin:0 0 10px;color:var(--m)}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 16px;font-size:16px;font-weight:700;background:var(--m);color:#fff;min-height:46px}
+.btn.g{background:var(--g);color:#3a0a14}.btn.o{background:#fff;color:var(--m);border:1.5px solid var(--m)}.btn.r{background:var(--bad)}.btn.s{padding:6px 12px;min-height:36px;font-size:14px;border-radius:10px}.btn.w{width:100%}.btn:disabled{opacity:.45}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(min-width:700px){.quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 4px;font-weight:700;font-size:13.5px;color:var(--ink)}.quick .i{font-size:26px;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:800;border-top:2px solid var(--m)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}.sp{justify-content:space-between}.row>.nf{flex:none}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--g2);color:#6b4a00;white-space:nowrap}.pill.red{background:#fde2df;color:var(--bad)}.pill.grn{background:#dcf2e6;color:var(--ok)}.pill.gry{background:#eee;color:#555}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}.list .it:last-child{border-bottom:0}
+.it .t{font-weight:700}.mut{color:var(--mut);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}.big{font-size:20px;font-weight:800}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sz{min-width:56px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;background:#fff;color:var(--ink)}.sz b{display:block;font-size:16px}.sz small{color:var(--mut);font-size:11px}
+.sz.on{border-color:var(--m);background:#fbeef0;box-shadow:0 0 0 2px var(--m) inset}.sz.zero{opacity:.4}.sz.low{border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips span{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:#fff}.chips span.z{color:#bbb}.chips span.l{border-color:var(--g);background:var(--g2)}
+.sizeinp{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}.sizeinp div{text-align:center;font-weight:700;font-size:13px}.sizeinp input{text-align:center;padding:8px 4px;margin-top:3px}
+#modal .bg{position:fixed;inset:0;background:rgba(20,5,9,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal .box{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#modal .bg{align-items:center}#modal .box{border-radius:20px}}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;text-align:center;pointer-events:none}#toast div{background:#2a1a1d;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;margin-top:6px;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;color:var(--ink)}.tabs button.on{background:var(--m);color:#fff;border-color:var(--m)}
+.alert{border-left:4px solid var(--bad);background:#fff;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:14px;cursor:pointer}.alert.y{border-color:var(--g)}.alert.gr{border-color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;padding-top:6px}.bars div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px}.bars div.today{background:var(--m)}
+.lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#7a1a2e,#3a0a14);color:#fff;padding:24px;text-align:center}
+.pin{display:flex;gap:14px;margin:16px 0 22px}.pin i{width:16px;height:16px;border-radius:50%;border:2px solid var(--g)}.pin i.f{background:var(--g)}
+.keys{display:grid;grid-template-columns:repeat(3,74px);gap:14px}.keys button{height:74px;border-radius:50%;border:1px solid rgba(212,175,90,.55);background:rgba(255,255,255,.07);color:#fff;font-size:26px;font-weight:700}.keys button:active{background:rgba(212,175,90,.35)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.res button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink)}.res button b{display:block;font-size:14.5px}.res button.out{opacity:.5}
+.cartl{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}.cartl .x{flex:none;border:0;background:#fde2df;color:var(--bad);border-radius:8px;width:34px;height:34px;font-weight:800}
+.demo{background:#fff3cd;color:#7a5a00;text-align:center;font-weight:700;font-size:13px;padding:6px}
+.receipt{background:#fff;padding:14px;border-radius:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;max-width:340px;margin:0 auto}
+.receipt .c{text-align:center}.receipt table td,.receipt table th{padding:3px 2px;font-size:12.5px;border-bottom:1px dashed #ccc}
+.help h3{margin-top:18px}.help li{margin:6px 0;line-height:1.45}
+.sticky-tot{position:sticky;bottom:84px;z-index:3}
+@media(min-width:900px){.sticky-tot{bottom:10px}}
+.hr{height:1px;background:var(--line);margin:12px 0}
+@media print{header.top,nav.bottom,.noprint,#toast,.demo{display:none!important}main{padding:0!important;max-width:none}body{background:#fff}.card{border:0;padding:4px 0}body.pm #app{display:none}body.pm #modal .bg{position:static;background:none;display:block}body.pm #modal .box{max-height:none;overflow:visible;padding:0;background:#fff}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ============ CONSTANTS & STORAGE ============ */
+const KEY='hsc_dukaan_v1';
+const CATS=['Ladies','Gents','Kids','School Shoes','Bridal & Party','Sports / Sneakers','Sandals','Chappals','Boots','Other'];
+const GENS=['Ladies','Gents','Kids','Unisex'];
+const SIZESETS={'Adult (4-11)':'4,5,6,7,8,9,10,11','Ladies (3-9)':'3,4,5,6,7,8,9','Kids (5-13,1-3)':'5,6,7,8,9,10,11,12,13,1,2,3','Free Size':'Free'};
+const EXCATS=['Rent / Kiraya','Bijli (Electricity)','Staff Salary','Transport / Bhada','Packing / Thaili','Advertising','Repair','Chai / Misc','Other'];
+const MODES={cash:'Cash',upi:'UPI',card:'Card',udhaar:'Udhaar'};
+function blank(){return{v:1,products:[],sales:[],returns:[],purchases:[],suppliers:[],supPay:[],supRet:[],customers:[],custPay:[],expenses:[],demands:[],adjust:[],withdraw:[],closings:[],log:[],
+ settings:{name:'Hamza Shoe Center',addr:'JP Market, Near Jai Prakash Homeo, Sikanderpur, Ballia, UP 277303',phone:'+91 96702 54196',footer:'Thank you for shopping with us. Visit again.',gst:false,gstin:'',gstLow:5,gstHigh:18,gstSlab:2500,maxDisc:10,nextBill:1,ownerPin:null,staffPin:null,lastBackup:null,dead:90,demo:false}}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v){const b=blank();for(const k in b)if(!(k in d))d[k]=b[k];d.settings=Object.assign(b.settings,d.settings);return d}}catch(e){}return blank()}
+let db=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Save nahi hua! Phone storage check karein')}}
+let role=null;try{role=sessionStorage.getItem('hsc_role')}catch(e){}
+if(role&&!db.settings.ownerPin)role=null;
+function log(a){db.log.unshift({t:new Date().toISOString(),u:role||'-',a});if(db.log.length>3000)db.log.length=3000}
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const dstr=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const tstr=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
+const fd=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-');return d+'-'+m+'-'+y};
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
+const r2=n=>Math.round((+n||0)*100)/100;
+const rs=n=>(n<0?'−':'')+'₹'+Math.abs(r2(n)).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,k)=>a.reduce((t,x)=>t+(+(k?x[k]:x)||0),0);
+const val=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
+const num=id=>r2(parseFloat(val(id))||0);
+const isOwner=()=>role==='owner';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mname=m=>{const[y,mm]=m.split('-');return MONTHS[+mm-1]+' '+y};
+function monthRange(m){const[y,mm]=m.split('-').map(Number);return[m+'-01',m+'-'+pad(new Date(y,mm,0).getDate())]}
+function h(p){let x=2166136261;for(const c of 'hsc#'+p){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(16)}
+const P=id=>db.products.find(p=>p.id===id);
+const C=id=>db.customers.find(c=>c.id===id);
+const SUP=id=>db.suppliers.find(c=>c.id===id);
+const stockOf=p=>sum(Object.values(p.sizes||{}));
+const phoneDigits=s=>String(s||'').replace(/\D/g,'').slice(-10);
+function toast(t){const d=document.createElement('div');d.textContent=t;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2600)}
+function modal(html){$('#modal').innerHTML=`<div class="bg" onclick="if(event.target===this)closeM()"><div class="box">${html}</div></div>`;const f=$('#modal [autofocus]');if(f)setTimeout(()=>f.focus(),50)}
+function closeM(){$('#modal').innerHTML='';document.body.classList.remove('pm')}
+function ask(msg,cb,okText='Haan'){window._ask=cb;modal(`<h3>Pakka?</h3><p>${msg}</p><div class="row" style="margin-top:16px"><button class="btn o" onclick="closeM()">Nahi</button><button class="btn r" onclick="const f=window._ask;closeM();f&&f()">${okText}</button></div>`)}
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function csv(name,rows){const s=rows.map(r=>r.map(c=>{c=String(c??'');return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n');dl(name,'﻿'+s,'text/csv;charset=utf-8')}
+const opt=(arr,sel)=>arr.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`}).join('');
+function crest(s){return`<svg viewBox="0 0 300 320" width="${s}" height="${s*320/300}" aria-hidden="true"><g fill="#D4AF5A"><path d="M98 66 L92 24 L120 44 L150 14 L180 44 L208 24 L202 66 Z"/><circle cx="92" cy="22" r="7"/><circle cx="150" cy="11" r="8"/><circle cx="208" cy="22" r="7"/><rect x="96" y="70" width="108" height="11" rx="3"/></g><circle cx="150" cy="196" r="106" fill="none" stroke="#D4AF5A" stroke-width="10"/><text x="150" y="242" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="132" fill="#D4AF5A">H</text></svg>`}
+
+/* ============ CALCULATIONS ============ */
+const okSales=()=>db.sales.filter(s=>s.status!=='cancelled');
+const salesIn=(a,b)=>okSales().filter(s=>s.date>=a&&s.date<=b);
+const inR=(arr,a,b)=>arr.filter(x=>x.date>=a&&x.date<=b);
+function pnl(a,b){
+ const S=salesIn(a,b),R=inR(db.returns,a,b),E=inR(db.expenses,a,b);
+ let sub=0,disc=0,gst=0,cogs=0,items=0;
+ S.forEach(s=>{sub+=s.sub;disc+=s.disc;gst+=s.gst||0;s.items.forEach(i=>{cogs+=i.cost*i.qty;items+=i.qty})});
+ const ret=sum(R,'amt'),retG=sum(R,'gst'),retC=sum(R.map(r=>r.cost*r.qty)),retQ=sum(R,'qty');
+ const net=sub-disc-ret,g=gst-retG,rev=net-g,c=cogs-retC,ex=sum(E,'amt');
+ const byCat={};E.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+e.amt);
+ const pay={cash:0,upi:0,card:0,udhaar:0};S.forEach(s=>{for(const k in pay)pay[k]+=s.pay[k]||0});
+ return{bills:S.length,items:items-retQ,sub,disc,ret,net,gst:g,rev,cogs:c,gp:rev-c,ex,byCat,np:rev-c-ex,pay}
+}
+function lineRev(s,i){const f=s.sub?(s.sub-s.disc)/s.sub:1;const amt=i.price*i.qty*f;const g=s.total?(s.gst||0)*amt/s.total:0;return amt-g}
+function returnedQty(saleId,idx){return sum(db.returns.filter(r=>r.saleId===saleId&&r.idx===idx),'qty')}
+function cashDay(d){
+ const cl=db.closings.find(c=>c.date===d);
+ const prev=db.closings.filter(c=>c.date<d).sort((x,y)=>x.date<y.date?1:-1)[0];
+ const opening=cl?cl.opening:(prev?prev.counted:0);
+ const sales=sum(salesIn(d,d).map(s=>s.pay.cash||0));
+ const coll=sum(db.custPay.filter(p=>p.date===d&&p.mode==='cash'),'amt');
+ const exp=sum(db.expenses.filter(e=>e.date===d&&e.mode==='cash'),'amt');
+ const sup=sum(db.supPay.filter(p=>p.date===d&&p.mode==='cash'),'amt');
+ const ref=sum(db.returns.filter(r=>r.date===d&&r.mode==='cash'),'amt');
+ const wd=sum(db.withdraw.filter(w=>w.date===d),'amt');
+ return{opening,sales,coll,exp,sup,ref,wd,expected:r2(opening+sales+coll-exp-sup-ref-wd),cl}
+}
+function custBal(id){return r2(sum(okSales().filter(s=>s.custId===id).map(s=>s.pay.udhaar||0))-sum(db.custPay.filter(p=>p.custId===id),'amt')-sum(db.returns.filter(r=>r.custId===id&&r.mode==='udhaar'),'amt'))}
+function supBal(id){return r2(sum(db.purchases.filter(p=>p.supId===id),'total')-sum(db.supPay.filter(p=>p.supId===id),'amt')-sum(db.supRet.filter(p=>p.supId===id),'amt'))}
+function lowList(){const out=[];db.products.filter(p=>!p.archived).forEach(p=>p.sizeList.forEach(s=>{const q=p.sizes[s]||0;if(q<=0)out.push({p,s,q,type:'out'});else if(q<=(p.minQty||0))out.push({p,s,q,type:'low'})}));return out}
+function soldMap(days){const from=addDays(dstr(),-days);const m={};salesIn(from,dstr()).forEach(s=>s.items.forEach(i=>{const k=i.pid+'|'+i.size;m[k]=(m[k]||0)+i.qty;m[i.pid]=(m[i.pid]||0)+i.qty}));return m}
+function lastSold(pid){let d=null;okSales().forEach(s=>{if(s.items.some(i=>i.pid===pid)&&(!d||s.date>d))d=s.date});return d}
+
+/* ============ ROUTER & SHELL ============ */
+const V={};let view=(location.hash.slice(1)||'home');let vs={};
+const MORE=['purchases','suppliers','demand','expenses','cash','bills','reports','settings','help','customers'];
+const OWNER_ONLY=['reports','settings','purchases','suppliers'];
+function go(v,s){view=v;vs=s||{};if(location.hash.slice(1)!==v)history.pushState(null,'','#'+v);render();window.scrollTo(0,0)}
+window.addEventListener('popstate',()=>{view=location.hash.slice(1)||'home';vs={};closeM();render()});
+function render(){
+ if(!role){renderLock();return}
+ if(OWNER_ONLY.includes(view)&&!isOwner())view='home';
+ const fn=V[view]||V.home;
+ const nav=[['home','🏠','Home'],['stock','👟','Stock'],['bill','🧾','Bill'],['khata','📒','Udhaar'],['more','☰','More']];
+ app.innerHTML=(db.settings.demo?'<div class="demo">DEMO DATA — sirf practice ke liye. Settings mein jaakar hatayein.</div>':'')+
+ `<header class="top">${crest(30)}<div class="brand">${esc(db.settings.name.toUpperCase())}<small>DUKAAN MANAGER</small></div><div style="flex:1"></div><span class="pill">${isOwner()?'Owner':'Staff'}</span><button class="btn s g" onclick="lockNow()" title="Lock">🔒</button></header>
+ <main>${fn()}</main>
+ <nav class="bottom">${nav.map(n=>`<a href="#${n[0]}" onclick="event.preventDefault();go('${n[0]}')" class="${n[0]==='bill'?'bill ':''}${(view===n[0]||(n[0]==='more'&&MORE.includes(view))||(n[0]==='khata'&&view==='customers'))?'on':''}"><span class="i">${n[1]}</span>${n[2]}</a>`).join('')}</nav>`;
+ if(V[view+'_after'])V[view+'_after']();
+}
+function lockNow(){role=null;try{sessionStorage.removeItem('hsc_role')}catch(e){}closeM();render()}
+
+/* ============ LOCK / PIN ============ */
+let pinBuf='',pinStage=null,pinFirst='';
+function renderLock(){
+ const setup=!db.settings.ownerPin;
+ const title=setup?(pinStage==='confirm'?'Wahi PIN dobara daaliye':'Apna 4 digit Owner PIN banaiye'):'PIN daaliye';
+ app.innerHTML=`<div class="lock">${crest(86)}<h1 style="margin:12px 0 2px;letter-spacing:.06em;font-size:24px">${esc(db.settings.name.toUpperCase())}</h1><div style="color:var(--g);letter-spacing:.24em;font-size:12px;font-weight:700">DUKAAN MANAGER</div>
+ <p style="margin:28px 0 0;font-weight:600">${title}</p><div class="pin">${[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}</div>
+ <div class="keys">${['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k=>`<button onclick="pinKey('${k}')" aria-label="${k}">${k}</button>`).join('')}</div>
+ ${setup?'<p style="color:#e9d9c0;max-width:300px;margin-top:22px;font-size:14px">Pehli baar: yeh PIN sirf is phone mein save hoga. Isse yaad rakhiye — isi se app khulega.</p>':'<p style="color:#e9d9c0;margin-top:22px;font-size:13px">Owner PIN ya Staff PIN</p>'}</div>`;
+}
+function pinKey(k){
+ if(k==='C')pinBuf='';else if(k==='⌫')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;
+ if(pinBuf.length===4){
+  const b=pinBuf;pinBuf='';
+  if(!db.settings.ownerPin){
+   if(pinStage!=='confirm'){pinFirst=b;pinStage='confirm'}
+   else if(b===pinFirst){db.settings.ownerPin=h(b);pinStage=null;setRole('owner');log('Owner PIN banaya');save();go('home');return}
+   else{pinStage=null;toast('PIN match nahi hua, phir se banaiye')}
+  }else{
+   const x=h(b);
+   if(x===db.settings.ownerPin){setRole('owner');log('Owner login');save();render();return}
+   if(db.settings.staffPin&&x===db.settings.staffPin){setRole('staff');log('Staff login');save();render();return}
+   toast('Galat PIN');
+  }
+ }
+ renderLock();
+}
+function setRole(r){role=r;try{sessionStorage.setItem('hsc_role',r)}catch(e){}}
+document.addEventListener('keydown',e=>{if(!role&&/^[0-9]$/.test(e.key))pinKey(e.key);else if(!role&&e.key==='Backspace')pinKey('⌫')});
+
+/* ============ DASHBOARD ============ */
+V.home=()=>{
+ const t=dstr(),m=t.slice(0,7),[ma,mb]=monthRange(m);
+ const td=pnl(t,t),mo=pnl(ma,mb),cd=cashDay(t);
+ const low=lowList();const outN=low.filter(x=>x.type==='out').length,lowN=low.length-outN;
+ const udh=sum(db.customers.map(c=>Math.max(0,custBal(c.id))));
+ const supDue=sum(db.suppliers.map(s=>Math.max(0,supBal(s.id))));
+ const dem=db.demands.filter(d=>d.status==='open').length;
+ const top={};salesIn(ma,mb).forEach(s=>s.items.forEach(i=>{top[i.pid]=top[i.pid]||{n:i.name,q:0,a:0};top[i.pid].q+=i.qty;top[i.pid].a+=lineRev(s,i)}));
+ const tops=Object.values(top).sort((a,b)=>b.q-a.q).slice(0,5);
+ const lb=db.settings.lastBackup;const bdays=lb?Math.floor((Date.now()-new Date(lb))/864e5):null;
+ const alerts=[];
+ if(!db.products.length)alerts.push(`<div class="alert gr" onclick="go('help')"><b>Getting started:</b> Stock mein apne products daaliye (ya Purchase entry karein). Madad ke liye yahan dabaiye.</div>`);
+ if(outN)alerts.push(`<div class="alert" onclick="go('stock',{f:'out'})">⛔ <b>${outN}</b> size khatam (out of stock)</div>`);
+ if(lowN)alerts.push(`<div class="alert y" onclick="go('stock',{f:'low'})">⚠️ <b>${lowN}</b> size kam bache hain</div>`);
+ if(dem)alerts.push(`<div class="alert y" onclick="go('demand')">🗒️ <b>${dem}</b> customer demand pending</div>`);
+ if(udh>0)alerts.push(`<div class="alert y" onclick="go('khata')">📒 Customers ka udhaar baaki: <b>${rs(udh)}</b></div>`);
+ if(isOwner()&&supDue>0)alerts.push(`<div class="alert y" onclick="go('suppliers')">🚚 Suppliers ko dena baaki: <b>${rs(supDue)}</b></div>`);
+ if(isOwner()&&db.products.length&&(bdays===null||bdays>=7))alerts.push(`<div class="alert" onclick="go('settings')">💾 Backup ${bdays===null?'abhi tak nahi liya':bdays+' din se nahi liya'} — Settings mein Backup dabaiye</div>`);
+ const hr=new Date().getHours();const greet=hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening';
+ return`<h2>${greet} — ${fd(t)}</h2>
+ <div class="grid g4" style="margin-bottom:12px">
+  <div class="stat hero"><span>Aaj ki Bikri</span><b>${rs(td.net)}</b><span>${td.bills} bill · ${td.items} jode</span></div>
+  <div class="stat"><span>Galle mein Cash</span><b>${rs(cd.expected)}</b><span>Cash ${rs(td.pay.cash)} · UPI ${rs(td.pay.upi)}</span></div>
+  <div class="stat"><span>Aaj ka Kharcha</span><b>${rs(pnl(t,t).ex)}</b><span>Udhaar diya ${rs(td.pay.udhaar)}</span></div>
+  ${isOwner()?`<div class="stat"><span>Aaj ka Munafa (gross)</span><b class="${td.gp<0?'bad':''}">${rs(td.gp)}</b><span>bikri − maal ki keemat</span></div>`:`<div class="stat"><span>Card</span><b>${rs(td.pay.card)}</b><span>aaj</span></div>`}
+ </div>
+ <div class="quick" style="margin-bottom:14px">
+  <button onclick="go('bill')"><span class="i">🧾</span>Naya Bill</button>
+  <button onclick="${isOwner()?"go('purchases',{nw:1})":"go('stock')"}"><span class="i">📦</span>${isOwner()?'Maal Aaya':'Stock Dekho'}</button>
+  <button onclick="expenseForm()"><span class="i">💸</span>Kharcha</button>
+  <button onclick="demandForm()"><span class="i">🗒️</span>Demand Likho</button>
+  <button onclick="go('khata')"><span class="i">📒</span>Udhaar</button>
+  <button onclick="go('cash')"><span class="i">💰</span>Galla Band</button>
+ </div>
+ ${alerts.join('')}
+ ${isOwner()?`<div class="card"><div class="row sp"><h3 style="margin:0">${mname(m)} — is mahine</h3><button class="btn s o nf" onclick="go('reports')">Report</button></div>
+  <div class="grid g4" style="margin-top:10px">
+   <div class="stat"><span>Bikri</span><b>${rs(mo.net)}</b></div>
+   <div class="stat"><span>Gross Munafa</span><b>${rs(mo.gp)}</b></div>
+   <div class="stat"><span>Kharcha</span><b>${rs(mo.ex)}</b></div>
+   <div class="stat"><span>Net Munafa</span><b class="${mo.np<0?'bad':'ok'}">${rs(mo.np)}</b></div>
+  </div></div>`:''}
+ <div class="card"><h3>Top 5 bikne wale (is mahine)</h3>${tops.length?`<table>${tops.map((x,i)=>`<tr><td>${i+1}. ${esc(x.n)}</td><td class="n">${x.q} jode</td></tr>`).join('')}</table>`:'<div class="mut">Abhi koi bikri nahi.</div>'}</div>`;
+};
+
+/* ============ STOCK ============ */
+V.stock=()=>{
+ const f=vs.f||'all',c=vs.c||'All',q=(vs.q||'').toLowerCase();
+ const low=lowList();const lowIds=new Set(low.filter(x=>x.type==='low').map(x=>x.p.id)),outIds=new Set(low.filter(x=>x.type==='out').map(x=>x.p.id));
+ let ps=db.products.filter(p=>!p.archived);
+ if(c!=='All')ps=ps.filter(p=>p.cat===c);
+ if(q)ps=ps.filter(p=>(p.name+' '+p.article+' '+p.brand+' '+p.color+' '+p.cat).toLowerCase().includes(q));
+ if(f==='low')ps=ps.filter(p=>lowIds.has(p.id));if(f==='out')ps=ps.filter(p=>outIds.has(p.id));if(f==='zero')ps=ps.filter(p=>stockOf(p)===0);
+ ps.sort((a,b)=>a.name.localeCompare(b.name));
+ const tq=sum(db.products.filter(p=>!p.archived).map(stockOf));
+ const tv=sum(db.products.filter(p=>!p.archived).map(p=>stockOf(p)*(p.cost||0)));
+ return`<div class="row sp"><h2>Stock / स्टॉक</h2>${isOwner()?'<button class="btn s nf" onclick="productForm()">+ Naya Product</button>':''}</div>
+ <div class="grid g3" style="margin-bottom:10px"><div class="stat"><span>Kul Jode</span><b>${tq}</b></div><div class="stat"><span>Products</span><b>${db.products.filter(p=>!p.archived).length}</b></div>${isOwner()?`<div class="stat"><span>Stock Value</span><b>${rs(tv)}</b></div>`:`<div class="stat"><span>Kam bache</span><b>${low.length}</b></div>`}</div>
+ <input id="st_q" placeholder="🔍 Naam, article no., colour se dhoondhein" value="${esc(vs.q||'')}" oninput="vs.q=this.value;stockList()" style="margin-bottom:10px">
+ <div class="tabs">${[['all','Sab'],['low','Kam Bache'],['out','Size Khatam'],['zero','Poora Khatam']].map(x=>`<button class="${f===x[0]?'on':''}" onclick="vs.f='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
+ <div class="tabs">${['All',...CATS].map(x=>`<button class="${c===x?'on':''}" onclick="vs.c='${esc(x)}';render()">${x==='All'?'Sab Category':esc(x)}</button>`).join('')}</div>
+ <div class="card list" id="st_list">${stockRows(ps)}</div>`;
+};
+function stockRows(ps){
+ if(!ps.length)return`<div class="mut" style="padding:10px 0">Koi product nahi mila.${isOwner()&&!db.products.length?' Upar "+ Naya Product" dabaiye.':''}</div>`;
+ return ps.map(p=>{const t=stockOf(p);return`<div class="it" onclick="productView('${p.id}')"><div style="min-width:0"><div class="t">${esc(p.name)}</div><div class="mut">${esc(p.cat)}${p.article?' · #'+esc(p.article):''}${p.color?' · '+esc(p.color):''} · ${rs(p.price)}</div>
+ <div class="chips">${p.sizeList.map(s=>{const q=p.sizes[s]||0;return`<span class="${q<=0?'z':q<=(p.minQty||0)?'l':''}">${esc(s)}:${q}</span>`}).join('')}</div></div>
+ <span class="pill ${t===0?'red':t<=p.minQty*2?'':'grn'}">${t} jode</span></div>`}).join('')}
+function stockList(){const q=(vs.q||'').toLowerCase();vs.q=q;const html=V.stock();const tmp=document.createElement('div');tmp.innerHTML=html;$('#st_list').innerHTML=tmp.querySelector('#st_list').innerHTML}
+
+function productForm(id,cb){
+ if(!isOwner())return toast('Sirf Owner product bana sakta hai');
+ const p=id?P(id):{name:'',cat:'Ladies',gen:'Ladies',brand:'',article:'',color:'',cost:'',price:'',minQty:1,sizeList:SIZESETS['Adult (4-11)'].split(','),sizes:{}};
+ window._pcb=cb||null;
+ modal(`<h3>${id?'Product Badlein':'Naya Product'}</h3>
+ <label>Product ka Naam *</label><input id="f_name" value="${esc(p.name)}" placeholder="jaise: Golden Party Wedge" autofocus>
+ <div class="row"><div><label>Category</label><select id="f_cat">${opt(CATS,p.cat)}</select></div><div><label>Kiske liye</label><select id="f_gen">${opt(GENS,p.gen)}</select></div></div>
+ <div class="row"><div><label>Brand</label><input id="f_brand" value="${esc(p.brand)}"></div><div><label>Article / Design No.</label><input id="f_art" value="${esc(p.article)}"></div></div>
+ <label>Colour</label><input id="f_color" value="${esc(p.color)}" placeholder="Black, Golden...">
+ <div class="row"><div><label>Kharid Rate ₹ (purchase)</label><input id="f_cost" type="number" inputmode="decimal" value="${p.cost}"></div><div><label>Bikri Rate / MRP ₹ *</label><input id="f_price" type="number" inputmode="decimal" value="${p.price}"></div></div>
+ <label>Low stock alert — har size mein itne ya kam bache to batao</label><input id="f_min" type="number" inputmode="numeric" value="${p.minQty}">
+ <label>Sizes (comma se alag likhein)</label><div class="tabs">${Object.keys(SIZESETS).map(k=>`<button type="button" onclick="$('#f_sizes').value='${SIZESETS[k]}';drawOpen()">${k}</button>`).join('')}</div>
+ <input id="f_sizes" value="${esc(p.sizeList.join(','))}" oninput="drawOpen()">
+ ${id?'<p class="mut">Stock badalne ke liye product kholkar "Stock Ginti / Adjust" use karein.</p>':'<label>Abhi dukaan mein kitna stock hai (har size)</label><div id="f_open" class="sizeinp"></div>'}
+ <div class="row" style="margin-top:16px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="saveProduct('${id||''}')">Save</button></div>`);
+ if(!id)drawOpen();
+}
+function parseSizes(s){return[...new Set(String(s).split(',').map(x=>x.trim()).filter(Boolean))]}
+function drawOpen(){const el=$('#f_open');if(!el)return;const old={};el.querySelectorAll('input').forEach(i=>old[i.dataset.s]=i.value);el.innerHTML=parseSizes($('#f_sizes').value).map((s,i)=>`<div>${esc(s)}<input type="number" inputmode="numeric" min="0" data-s="${esc(s)}" value="${esc(old[s]||'')}" placeholder="0"></div>`).join('')}
+function saveProduct(id){
+ const name=val('f_name'),price=num('f_price');const sizes=parseSizes(val('f_sizes'));
+ if(!name)return toast('Naam likhiye');if(price<=0)return toast('Bikri rate likhiye');if(!sizes.length)return toast('Kam se kam ek size likhiye');
+ const d={name,cat:val('f_cat'),gen:val('f_gen'),brand:val('f_brand'),article:val('f_art'),color:val('f_color'),cost:num('f_cost'),price,minQty:Math.max(0,parseInt(val('f_min'))||0)};
+ let p;
+ if(id){p=P(id);Object.assign(p,d);const keep=p.sizeList.filter(s=>!sizes.includes(s)&&(p.sizes[s]||0)>0);p.sizeList=[...sizes,...keep];log('Product badla: '+name)}
+ else{p={id:uid(),...d,sizeList:sizes,sizes:{},created:dstr()};
+  document.querySelectorAll('#f_open input').forEach(i=>{const q=Math.max(0,parseInt(i.value)||0);if(q>0){p.sizes[i.dataset.s]=q;db.adjust.push({id:uid(),date:dstr(),pid:p.id,size:i.dataset.s,delta:q,reason:'Opening stock'})}});
+  db.products.push(p);log('Naya product: '+name+' ('+stockOf(p)+' jode)')}
+ save();const cb=window._pcb;closeM();toast('Save ho gaya ✓');if(cb)cb(p.id);else render();
+}
+function productMoves(pid){
+ const mv=[];
+ okSales().forEach(s=>s.items.forEach(i=>{if(i.pid===pid)mv.push({d:s.date,t:'Bikri '+s.no,s:i.size,q:-i.qty})}));
+ db.returns.forEach(r=>{if(r.pid===pid)mv.push({d:r.date,t:'Wapsi (return) '+r.billNo,s:r.size,q:r.qty})});
+ db.purchases.forEach(pu=>pu.items.forEach(i=>{if(i.pid===pid)mv.push({d:pu.date,t:'Kharid '+(SUP(pu.supId)?.name||''),s:i.size,q:i.qty})}));
+ db.adjust.forEach(a=>{if(a.pid===pid)mv.push({d:a.date,t:a.reason,s:a.size,q:a.delta})});
+ return mv.sort((a,b)=>a.d<b.d?1:-1);
+}
+function productView(id){
+ const p=P(id);if(!p)return;const t=stockOf(p);const mv=productMoves(id).slice(0,40);const ls=lastSold(id);
+ modal(`<div class="row sp"><h3 style="margin:0">${esc(p.name)}</h3><button class="btn s o nf" onclick="closeM()">✕</button></div>
+ <div class="mut" style="margin:4px 0 10px">${esc(p.cat)} · ${esc(p.gen)}${p.brand?' · '+esc(p.brand):''}${p.article?' · #'+esc(p.article):''}${p.color?' · '+esc(p.color):''}</div>
+ <div class="grid g3"><div class="stat"><span>Bikri Rate</span><b>${rs(p.price)}</b></div>${isOwner()?`<div class="stat"><span>Kharid Rate</span><b>${rs(p.cost)}</b></div>`:''}<div class="stat"><span>Kul Stock</span><b>${t}</b></div></div>
+ <label>Size-wise Stock</label><div class="sizes">${p.sizeList.map(s=>{const q=p.sizes[s]||0;return`<div class="sz ${q<=0?'zero':q<=p.minQty?'low':''}"><b>${esc(s)}</b><small>${q} pcs</small></div>`}).join('')}</div>
+ <p class="mut">Aakhri bikri: ${ls?fd(ls):'kabhi nahi'}${isOwner()&&p.price&&p.cost?' · Margin '+Math.round((p.price-p.cost)/p.price*100)+'%':''}</p>
+ <div class="grid g2" style="margin-top:8px">
+  <button class="btn" onclick="closeM();go('bill');setTimeout(()=>pickSize('${id}'),30)">🧾 Bill mein daalo</button>
+  ${isOwner()?`<button class="btn g" onclick="adjustForm('${id}')">🔢 Stock Ginti / Adjust</button><button class="btn o" onclick="productForm('${id}',()=>productView('${id}'))">✏️ Badlein</button><button class="btn o" onclick="ask('Yeh product list se hata dein? (Purana hisaab safe rahega)',()=>{P('${id}').archived=true;log('Product hataya: '+P('${id}').name);save();render()},'Hatao')">🗑️ Hatao</button>`:''}
+ </div>
+ <label style="margin-top:16px">Stock History</label>
+ ${mv.length?`<table><tr><th>Date</th><th>Kya hua</th><th>Size</th><th class="n">Qty</th></tr>${mv.map(m=>`<tr><td>${fd(m.d)}</td><td>${esc(m.t)}</td><td>${esc(m.s)}</td><td class="n ${m.q<0?'bad':'ok'}">${m.q>0?'+':''}${m.q}</td></tr>`).join('')}</table>`:'<div class="mut">Koi history nahi</div>'}`);
+}
+function adjustForm(id){
+ const p=P(id);
+ modal(`<h3>Stock Ginti / Adjust — ${esc(p.name)}</h3><p class="mut">Har size ki <b>asli ginti</b> likhiye. Farak apne aap history mein jaayega.</p>
+ <div class="sizeinp">${p.sizeList.map((s,i)=>`<div>${esc(s)}<input type="number" inputmode="numeric" min="0" id="aj_${i}" value="${p.sizes[s]||0}"></div>`).join('')}</div>
+ <label>Kaaran (reason)</label><select id="aj_r" onchange="$('#aj_sup').style.display=this.value==='Supplier ko wapas'?'block':'none'">${opt(['Stock ginti (physical count)','Kharab / Damage','Supplier ko wapas','Galti sudhaar','Other'])}</select>
+ <div id="aj_sup" style="display:none"><label>Kis supplier ko</label><select id="aj_s">${opt(db.suppliers.map(s=>[s.id,s.name]))}</select><label>Supplier se kitna paisa kam hoga (₹)</label><input id="aj_amt" type="number" placeholder="khaali chhodein to kharid rate se"></div>
+ <div class="row" style="margin-top:16px"><button class="btn o" onclick="productView('${id}')">Wapas</button><button class="btn" onclick="saveAdjust('${id}')">Save</button></div>`);
+}
+function saveAdjust(id){
+ const p=P(id),reason=val('aj_r');let removed=0,ch=0;
+ p.sizeList.forEach((s,i)=>{const nq=Math.max(0,parseInt(val('aj_'+i))||0),oq=p.sizes[s]||0;if(nq!==oq){db.adjust.push({id:uid(),date:dstr(),pid:id,size:s,delta:nq-oq,reason});p.sizes[s]=nq;ch++;if(nq<oq)removed+=oq-nq}});
+ if(!ch)return toast('Koi badlav nahi');
+ if(reason==='Supplier ko wapas'&&val('aj_s')){const amt=val('aj_amt')?num('aj_amt'):r2(removed*(p.cost||0));db.supRet.push({id:uid(),date:dstr(),supId:val('aj_s'),pid:id,qty:removed,amt,note:p.name})}
+ log('Stock adjust: '+p.name+' ('+reason+')');save();toast('Stock update ✓');productView(id);render();
+}
+
+/* ============ BILLING (POS) ============ */
+let cart=[],bs={disc:'',name:'',phone:'',cash:'',upi:'',card:'',udhaar:''};
+const inCart=(pid,s)=>sum(cart.filter(c=>c.pid===pid&&c.size===s),'qty');
+V.bill=()=>{
+ return`<div class="two"><div><h2>Naya Bill / बिल</h2>
+ <input id="b_q" placeholder="🔍 Product dhoondhein — naam / article / colour" oninput="billSearch()" autocomplete="off">
+ <div class="tabs" style="margin-top:8px">${['All',...CATS].map(x=>`<button class="${(vs.c||'All')===x?'on':''}" onclick="vs.c='${esc(x)}';billSearch();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${x==='All'?'Sab':esc(x)}</button>`).join('')}</div>
+ <div id="b_res" class="res"></div></div>
+ <div><div class="card" id="b_cart"></div></div></div>`;
+};
+V.bill_after=()=>{billSearch();drawCart()};
+function billSearch(){
+ const el=$('#b_res');if(!el)return;const q=val('b_q').toLowerCase(),c=vs.c||'All';
+ let ps=db.products.filter(p=>!p.archived);if(c!=='All')ps=ps.filter(p=>p.cat===c);
+ if(q)ps=ps.filter(p=>(p.name+' '+p.article+' '+p.brand+' '+p.color).toLowerCase().includes(q));
+ ps.sort((a,b)=>(stockOf(b)>0)-(stockOf(a)>0)||a.name.localeCompare(b.name));
+ el.innerHTML=ps.slice(0,40).map(p=>{const t=stockOf(p);return`<button class="${t?'':'out'}" onclick="pickSize('${p.id}')"><b>${esc(p.name)}</b><span class="mut">${esc(p.color||p.cat)}</span><div class="row sp" style="margin-top:4px"><span style="font-weight:800;color:var(--m)">${rs(p.price)}</span><span class="pill ${t?'grn':'red'}">${t}</span></div></button>`}).join('')||`<div class="mut">Koi product nahi mila. <a href="#" onclick="event.preventDefault();demandForm({item:val('b_q')})">Demand mein likhein</a></div>`;
+}
+function pickSize(pid){
+ const p=P(pid);window._pk={pid,si:null};
+ const av=p.sizeList.map(s=>(p.sizes[s]||0)-inCart(pid,s));const none=av.every(a=>a<=0);
+ modal(`<div class="row sp"><h3 style="margin:0">${esc(p.name)}</h3><button class="btn s o nf" onclick="closeM()">✕</button></div><div class="mut" style="margin-bottom:6px">${esc(p.cat)}${p.color?' · '+esc(p.color):''} · MRP ${rs(p.price)}</div>
+ <label>Size chuniye</label><div class="sizes" id="pk_sz">${p.sizeList.map((s,i)=>`<button class="sz ${av[i]<=0?'zero':''}" ${av[i]<=0?'disabled':''} onclick="window._pk.si=${i};document.querySelectorAll('#pk_sz .sz').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><b>${esc(s)}</b><small>${Math.max(0,av[i])} pcs</small></button>`).join('')}</div>
+ ${none?`<div class="alert y" style="margin-top:12px">Is product ka stock khatam hai. <a href="#" onclick="event.preventDefault();demandForm({item:P('${pid}').name,cat:P('${pid}').cat})">Customer ki demand likhein</a></div>`:''}
+ <div class="row"><div><label>Kitne jode</label><input id="pk_q" type="number" inputmode="numeric" value="1" min="1"></div><div><label>Rate ₹ (ek joda)</label><input id="pk_p" type="number" inputmode="decimal" value="${p.price}"></div></div>
+ ${!isOwner()?`<p class="mut">Staff zyada se zyada ${db.settings.maxDisc}% kam kar sakta hai (min ${rs(p.price*(1-db.settings.maxDisc/100))})</p>`:''}
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="addCart()" ${none?'disabled':''}>Bill mein daalo</button></div>`);
+}
+function addCart(){
+ const k=window._pk,p=P(k.pid);if(k.si===null)return toast('Size chuniye');
+ const s=p.sizeList[k.si],q=parseInt(val('pk_q'))||0,price=num('pk_p');
+ const av=(p.sizes[s]||0)-inCart(p.id,s);
+ if(q<1)return toast('Quantity sahi likhiye');if(q>av)return toast('Size '+s+' mein sirf '+av+' bache hain');
+ if(price<=0)return toast('Rate likhiye');
+ if(!isOwner()&&price<p.price*(1-db.settings.maxDisc/100)-0.01)return toast('Itna discount Owner hi de sakta hai');
+ if(isOwner()&&p.cost&&price<p.cost)toast('Dhyan dein: rate kharid se kam hai');
+ const ex=cart.find(c=>c.pid===p.id&&c.size===s&&c.price===price);if(ex)ex.qty+=q;else cart.push({pid:p.id,name:p.name,size:s,qty:q,price,cost:p.cost||0});
+ closeM();drawCart();toast(p.name+' ('+s+') jod diya');if(innerWidth<700)$('#b_cart').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function cartSub(){return r2(sum(cart.map(c=>c.qty*c.price)))}
+function drawCart(){
+ const el=$('#b_cart');if(!el)return;const sub=cartSub();
+ const custs=db.customers.map(c=>`<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('');
+ el.innerHTML=`<div class="row sp"><h3 style="margin:0">Bill (${sum(cart,'qty')} jode)</h3>${cart.length?'<button class="btn s o nf" onclick="cart=[];drawCart()">Khaali karo</button>':''}</div>
+ ${cart.length?cart.map((c,i)=>`<div class="cartl"><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><div class="mut">Size ${esc(c.size)} · ${c.qty} × ${rs(c.price)}</div></div><b>${rs(c.qty*c.price)}</b><button class="x" onclick="cart.splice(${i},1);drawCart()" aria-label="Hatao">✕</button></div>`).join(''):'<p class="mut">Baayein/upar se product chuniye.</p>'}
+ <div class="row"><div><label>Customer Mobile</label><input id="b_phone" list="b_cl" inputmode="tel" value="${esc(bs.phone)}" oninput="bs.phone=this.value;custFill()" placeholder="optional"><datalist id="b_cl">${custs}</datalist></div><div><label>Customer Naam</label><input id="b_name" value="${esc(bs.name)}" oninput="bs.name=this.value" placeholder="optional"></div></div>
+ <div class="row"><div><label>Discount ₹ (poore bill par)</label><input id="b_disc" type="number" inputmode="decimal" value="${esc(bs.disc)}" oninput="bs.disc=this.value;billCalc()"></div><div><label>Kul Raqam</label><div class="big" id="b_tot">${rs(sub)}</div></div></div>
+ <label>Payment kaise mila</label>
+ <div class="tabs"><button onclick="payAll('cash')">Sab Cash</button><button onclick="payAll('upi')">Sab UPI</button><button onclick="payAll('card')">Sab Card</button><button onclick="payAll('udhaar')">Sab Udhaar</button></div>
+ <div class="grid g2">${['cash','upi','card','udhaar'].map(k=>`<div><label style="margin-top:2px">${MODES[k]} ₹</label><input id="b_${k}" type="number" inputmode="decimal" value="${esc(bs[k])}" oninput="bs.${k}=this.value;billCalc()"></div>`).join('')}</div>
+ <div id="b_msg" class="mut" style="margin:10px 0;font-weight:700"></div>
+ <button class="btn w" id="b_save" onclick="saveBill()" ${cart.length?'':'disabled'}>✅ Bill Banaiye</button>`;
+ billCalc();
+}
+function custFill(){const c=db.customers.find(c=>phoneDigits(c.phone)===phoneDigits(bs.phone)&&phoneDigits(bs.phone).length===10);if(c&&!val('b_name')){$('#b_name').value=c.name;bs.name=c.name;const b=custBal(c.id);if(b>0)toast('Purana udhaar: '+rs(b))}}
+function billTotal(){const sub=cartSub();const d=Math.min(sub,Math.max(0,num('b_disc')));return{sub,disc:d,total:r2(sub-d)}}
+function payAll(k){const{total}=billTotal();['cash','upi','card','udhaar'].forEach(x=>{bs[x]=x===k?String(total):'';$('#b_'+x).value=bs[x]});billCalc()}
+function billCalc(){
+ const{total,disc,sub}=billTotal();const el=$('#b_tot');if(!el)return;el.textContent=rs(total);
+ const paid=r2(num('b_cash')+num('b_upi')+num('b_card')+num('b_udhaar'));const m=$('#b_msg');
+ if(!cart.length){m.textContent='';return}
+ if(!isOwner()&&sub&&disc>sub*db.settings.maxDisc/100+0.01){m.innerHTML='<span class="bad">Staff '+db.settings.maxDisc+'% se zyada discount nahi de sakta</span>';return}
+ if(paid<total)m.innerHTML=`<span class="bad">Baaki: ${rs(total-paid)}</span>`;
+ else if(paid>total)m.innerHTML=num('b_cash')>=paid-total?`<span class="ok">Customer ko wapas dein: ${rs(paid-total)}</span>`:'<span class="bad">Zyada payment likha hai</span>';
+ else m.innerHTML='<span class="ok">Payment poora ✓</span>';
+}
+function saveBill(){
+ if(!cart.length)return;const{sub,disc,total}=billTotal();
+ if(!isOwner()&&disc>sub*db.settings.maxDisc/100+0.01)return toast('Itna discount Owner hi de sakta hai');
+ let pay={cash:num('b_cash'),upi:num('b_upi'),card:num('b_card'),udhaar:num('b_udhaar')};
+ let paid=r2(pay.cash+pay.upi+pay.card+pay.udhaar);
+ if(paid<total-0.001)return toast('Payment poora likhiye — '+rs(total-paid)+' baaki');
+ let change=0;if(paid>total){change=r2(paid-total);if(pay.cash<change)return toast('Zyada payment likha hai');pay.cash=r2(pay.cash-change)}
+ for(const c of cart){const p=P(c.pid);if((p.sizes[c.size]||0)<inCart(c.pid,c.size))return toast(p.name+' size '+c.size+' ka stock kam hai')}
+ const ph=phoneDigits(bs.phone),nm=bs.name.trim();let cust=null;
+ if(ph.length===10)cust=db.customers.find(c=>phoneDigits(c.phone)===ph);
+ if(!cust&&(nm||ph)){if(pay.udhaar>0&&ph.length!==10)return toast('Udhaar ke liye customer ka 10 digit mobile likhiye');cust={id:uid(),name:nm||('Customer '+ph),phone:ph,area:'',created:dstr()};db.customers.push(cust)}
+ if(pay.udhaar>0&&!cust)return toast('Udhaar ke liye customer ka naam aur mobile likhiye');
+ if(cust&&nm&&cust.name!==nm&&cust.name.startsWith('Customer '))cust.name=nm;
+ let gst=0;if(db.settings.gst){const f=sub?total/sub:1;cart.forEach(c=>{const u=c.price*f;const rate=u<=db.settings.gstSlab?db.settings.gstLow:db.settings.gstHigh;const amt=u*c.qty;gst+=amt-amt/(1+rate/100)})}
+ const no='HSC-'+String(db.settings.nextBill++).padStart(4,'0');const now=new Date();
+ const s={id:uid(),no,date:dstr(now),time:tstr(now),items:cart.map(c=>({...c})),sub,disc,total,gst:r2(gst),pay,change,custId:cust?cust.id:null,by:role,status:'ok'};
+ cart.forEach(c=>{P(c.pid).sizes[c.size]-=c.qty});
+ db.sales.push(s);log('Bill '+no+' '+rs(total));save();
+ cart=[];bs={disc:'',name:'',phone:'',cash:'',upi:'',card:'',udhaar:''};
+ render();receipt(s.id,true);
+}
+function billText(s){
+ const c=s.custId?C(s.custId):null;const st=db.settings;
+ let t=`*${st.name}*\n${st.addr}\n📞 ${st.phone}\n\nBill: ${s.no}\nDate: ${fd(s.date)} ${s.time}\n${c?'Customer: '+c.name+'\n':''}------------------\n`;
+ s.items.forEach(i=>t+=`${i.name} (Size ${i.size}) ${i.qty} x ${rs(i.price)} = ${rs(i.qty*i.price)}\n`);
+ t+=`------------------\n`;if(s.disc)t+=`Discount: -${rs(s.disc)}\n`;t+=`*Total: ${rs(s.total)}*\n`;
+ const pm=Object.entries(s.pay).filter(([k,v])=>v>0).map(([k,v])=>MODES[k]+' '+rs(v)).join(', ');t+=`Payment: ${pm}\n`;
+ if(c){const b=custBal(c.id);if(b>0)t+=`Kul Udhaar Baaki: ${rs(b)}\n`}
+ t+=`\n${st.footer}`;return t;
+}
+function waLink(phone,text){const p=phoneDigits(phone);return'https://wa.me/'+(p.length===10?'91'+p:'')+'?text='+encodeURIComponent(text)}
+function receipt(id,fresh){
+ const s=db.sales.find(x=>x.id===id);const c=s.custId?C(s.custId):null;const st=db.settings;
+ const rets=db.returns.filter(r=>r.saleId===id);
+ modal(`<div class="receipt" id="rcpt"><div class="c"><b style="font-size:16px">${esc(st.name.toUpperCase())}</b><br>${esc(st.addr)}<br>📞 ${esc(st.phone)}${st.gst&&st.gstin?'<br>GSTIN: '+esc(st.gstin):''}</div>
+ <div style="margin:8px 0">${st.gst?'<b>TAX INVOICE</b><br>':''}Bill: <b>${s.no}</b><br>Date: ${fd(s.date)} ${s.time}${c?'<br>Customer: '+esc(c.name)+(c.phone?' ('+esc(c.phone)+')':''):''}</div>
+ <table><tr><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Amt</th></tr>${s.items.map(i=>`<tr><td>${esc(i.name)}<br><small>@ ${rs(i.price)}</small></td><td>${esc(i.size)}</td><td class="n">${i.qty}</td><td class="n">${rs(i.qty*i.price)}</td></tr>`).join('')}</table>
+ <table style="margin-top:6px"><tr><td>Sub Total</td><td class="n">${rs(s.sub)}</td></tr>${s.disc?`<tr><td>Discount</td><td class="n">−${rs(s.disc)}</td></tr>`:''}<tr><td><b>TOTAL</b></td><td class="n"><b>${rs(s.total)}</b></td></tr>
+ ${s.gst?`<tr><td>GST shaamil (CGST ${rs(s.gst/2)} + SGST ${rs(s.gst/2)})</td><td class="n">${rs(s.gst)}</td></tr>`:''}
+ ${Object.entries(s.pay).filter(([k,v])=>v>0).map(([k,v])=>`<tr><td>${MODES[k]}</td><td class="n">${rs(v)}</td></tr>`).join('')}${s.change?`<tr><td>Wapas diya</td><td class="n">${rs(s.change)}</td></tr>`:''}</table>
+ ${rets.length?`<div style="margin-top:6px">Wapsi: ${rets.map(r=>esc(r.name)+' ('+esc(r.size)+') x'+r.qty+' '+rs(r.amt)+' — '+fd(r.date)).join('<br>')}</div>`:''}
+ ${s.status==='cancelled'?'<div class="c bad" style="margin-top:6px"><b>CANCELLED</b> — '+esc(s.cancelReason||'')+'</div>':''}
+ <div class="c" style="margin-top:10px">${esc(st.footer)}</div></div>
+ <div class="noprint grid g2" style="margin-top:14px">
+  <button class="btn" onclick="printReceipt()">🖨️ Print</button>
+  <a class="btn g" style="text-align:center;text-decoration:none;line-height:24px" target="_blank" rel="noopener" href="${waLink(c?.phone,billText(s))}">WhatsApp</a>
+  ${s.status!=='cancelled'?`<button class="btn o" onclick="returnForm('${id}')">↩️ Wapsi / Exchange</button>`:''}
+  ${isOwner()&&s.status!=='cancelled'?`<button class="btn o" onclick="cancelBill('${id}')">❌ Bill Cancel</button>`:''}
+  <button class="btn o" onclick="closeM()${fresh?";go('bill')":''}">${fresh?'➕ Agla Bill':'Band karo'}</button>
+ </div>`);
+}
+function printReceipt(){document.body.classList.add('pm');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('pm'),500)},50)}
+function cancelBill(id){
+ const s=db.sales.find(x=>x.id===id);if(db.returns.some(r=>r.saleId===id))return toast('Is bill mein wapsi ho chuki hai — cancel nahi hoga');
+ modal(`<h3>Bill ${s.no} cancel karein?</h3><p class="mut">Sirf galat bill ke liye. Stock wapas jud jaayega aur yeh bill bikri mein nahi ginega. Customer maal wapas kare to "Wapsi" use karein.</p><label>Kaaran *</label><input id="cn_r" autofocus placeholder="jaise: galat entry">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="receipt('${id}')">Wapas</button><button class="btn r" onclick="doCancel('${id}')">Cancel Bill</button></div>`);
+}
+function doCancel(id){const r=val('cn_r');if(!r)return toast('Kaaran likhiye');const s=db.sales.find(x=>x.id===id);s.status='cancelled';s.cancelReason=r;s.cancelAt=new Date().toISOString();s.items.forEach(i=>{const p=P(i.pid);if(p)p.sizes[i.size]=(p.sizes[i.size]||0)+i.qty});log('Bill cancel '+s.no+': '+r);save();closeM();toast('Bill cancel ho gaya');render()}
+function returnForm(id){
+ const s=db.sales.find(x=>x.id===id);const f=s.sub?(s.sub-s.disc)/s.sub:1;
+ modal(`<h3>Wapsi / Exchange — ${s.no}</h3><p class="mut">Exchange ke liye: pehle yahan wapsi karein, phir naya bill banaiye.</p>
+ ${s.items.map((i,ix)=>{const left=i.qty-returnedQty(id,ix);return`<div class="cartl"><div style="flex:1"><b>${esc(i.name)}</b><div class="mut">Size ${esc(i.size)} · bika ${i.qty} · wapas ho sakta ${left} · ${rs(i.price*f)}/joda</div></div><input type="number" inputmode="numeric" min="0" max="${left}" id="rt_${ix}" value="0" style="width:74px" ${left<=0?'disabled':''} oninput="retCalc('${id}')"></div>`}).join('')}
+ <label>Paisa kaise lautaya</label><select id="rt_m" onchange="retCalc('${id}')">${opt([['cash','Cash wapas diya'],['upi','UPI wapas diya'],...(s.custId?[['udhaar','Udhaar mein se kam karo']]:[]),['none','Kuch nahi (exchange / credit note)']])}</select>
+ <label>Wapas raqam ₹</label><input id="rt_amt" type="number" inputmode="decimal">
+ <label>Note</label><input id="rt_n" placeholder="size chhota tha / kharab">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="receipt('${id}')">Wapas</button><button class="btn" onclick="saveReturn('${id}')">Save Wapsi</button></div>`);
+}
+function retCalc(id){const s=db.sales.find(x=>x.id===id);const f=s.sub?(s.sub-s.disc)/s.sub:1;let a=0;s.items.forEach((i,ix)=>a+=(parseInt(val('rt_'+ix))||0)*i.price*f);$('#rt_amt').value=r2(a)}
+function saveReturn(id){
+ const s=db.sales.find(x=>x.id===id);const f=s.sub?(s.sub-s.disc)/s.sub:1;const mode=val('rt_m');let tot=0;const lines=[];
+ for(let ix=0;ix<s.items.length;ix++){const i=s.items[ix];const q=parseInt(val('rt_'+ix))||0;if(!q)continue;if(q>i.qty-returnedQty(id,ix))return toast(i.name+': itne wapas nahi ho sakte');lines.push({ix,i,q,a:i.price*f*q});tot+=i.price*f*q}
+ if(!lines.length)return toast('Kitne jode wapas aaye, likhiye');
+ let amt=num('rt_amt');if(mode==='none')amt=0;const k=tot?amt/tot:0;
+ lines.forEach(L=>{const a=r2(L.a*k);db.returns.push({id:uid(),date:dstr(),saleId:id,billNo:s.no,idx:L.ix,pid:L.i.pid,name:L.i.name,size:L.i.size,qty:L.q,amt:a,gst:s.total?r2((s.gst||0)*a/s.total):0,cost:L.i.cost,mode,custId:s.custId,note:val('rt_n')});const p=P(L.i.pid);if(p)p.sizes[L.i.size]=(p.sizes[L.i.size]||0)+L.q});
+ log('Wapsi '+s.no+' '+rs(amt));save();toast('Wapsi save ✓ — stock wapas juda');receipt(id);render();
+}
+
+/* ============ BILLS HISTORY ============ */
+V.bills=()=>{
+ const d=vs.d||dstr(),q=(vs.q||'').toLowerCase();
+ let S=db.sales.filter(s=>vs.all?true:s.date===d);
+ if(q)S=db.sales.filter(s=>(s.no+' '+(C(s.custId)?.name||'')+' '+(C(s.custId)?.phone||'')).toLowerCase().includes(q));
+ S=S.slice().sort((a,b)=>(a.date+a.time<b.date+b.time?1:-1)).slice(0,200);
+ return`<h2>Bills / बिल हिस्ट्री</h2><div class="row"><input type="date" value="${d}" onchange="vs.d=this.value;vs.q='';render()"><input placeholder="Bill no / customer" value="${esc(vs.q||'')}" onchange="vs.q=this.value;render()"></div>
+ <div class="card list" style="margin-top:10px">${S.length?S.map(s=>`<div class="it" onclick="receipt('${s.id}')"><div><div class="t">${s.no} ${s.status==='cancelled'?'<span class="pill red">Cancelled</span>':''}${db.returns.some(r=>r.saleId===s.id)?' <span class="pill">Wapsi</span>':''}</div><div class="mut">${fd(s.date)} ${s.time} · ${sum(s.items,'qty')} jode${s.custId?' · '+esc(C(s.custId)?.name||''):''}</div></div><b>${rs(s.total)}</b></div>`).join(''):'<div class="mut">Is din koi bill nahi.</div>'}</div>`;
+};
+
+/* ============ KHATA / UDHAAR ============ */
+V.khata=()=>{
+ const q=(vs.q||'').toLowerCase();
+ let cs=db.customers.map(c=>({c,b:custBal(c.id)}));if(q)cs=cs.filter(x=>(x.c.name+' '+x.c.phone+' '+x.c.area).toLowerCase().includes(q));
+ if(!vs.all)cs=cs.filter(x=>x.b>0.001);cs.sort((a,b)=>b.b-a.b);
+ const tot=sum(db.customers.map(c=>Math.max(0,custBal(c.id))));
+ return`<div class="row sp"><h2>Udhaar Khata / उधार</h2><button class="btn s nf" onclick="custForm()">+ Customer</button></div>
+ <div class="stat hero" style="margin-bottom:10px"><span>Kul Udhaar Baaki (lena hai)</span><b>${rs(tot)}</b></div>
+ <input placeholder="🔍 Naam / mobile / gaon" value="${esc(vs.q||'')}" onchange="vs.q=this.value;render()">
+ <div class="tabs" style="margin-top:8px"><button class="${!vs.all?'on':''}" onclick="vs.all=0;render()">Jinka Baaki Hai</button><button class="${vs.all?'on':''}" onclick="vs.all=1;render()">Sab Customers</button></div>
+ <div class="card list">${cs.length?cs.map(x=>`<div class="it" onclick="custView('${x.c.id}')"><div><div class="t">${esc(x.c.name)}</div><div class="mut">${esc(x.c.phone)}${x.c.area?' · '+esc(x.c.area):''}</div></div><b class="${x.b>0?'bad':''}">${rs(x.b)}</b></div>`).join(''):'<div class="mut">Koi udhaar baaki nahi 👍</div>'}</div>`;
+};
+V.customers=V.khata;
+function custForm(id){
+ const c=id?C(id):{name:'',phone:'',area:''};
+ modal(`<h3>${id?'Customer Badlein':'Naya Customer'}</h3><label>Naam *</label><input id="c_n" value="${esc(c.name)}" autofocus><label>Mobile</label><input id="c_p" inputmode="tel" value="${esc(c.phone)}"><label>Gaon / Mohalla</label><input id="c_a" value="${esc(c.area)}">
+ ${!id?'<label>Purana udhaar (agar hai) ₹</label><input id="c_ob" type="number" inputmode="decimal" placeholder="0">':''}
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="saveCust('${id||''}')">Save</button></div>`);
+}
+function saveCust(id){
+ const n=val('c_n'),p=phoneDigits(val('c_p'));if(!n)return toast('Naam likhiye');
+ if(p&&db.customers.some(c=>c.id!==id&&phoneDigits(c.phone)===p))return toast('Is mobile ka customer pehle se hai');
+ if(id){Object.assign(C(id),{name:n,phone:p,area:val('c_a')});log('Customer badla: '+n)}
+ else{const c={id:uid(),name:n,phone:p,area:val('c_a'),created:dstr()};db.customers.push(c);const ob=num('c_ob');
+  if(ob>0)db.sales.push({id:uid(),no:'OPEN-BAL',date:dstr(),time:tstr(),items:[],sub:0,disc:0,total:0,gst:0,pay:{cash:0,upi:0,card:0,udhaar:ob},custId:c.id,by:role,status:'ok',opening:true});
+  log('Naya customer: '+n)}
+ save();closeM();render();
+}
+function custLedger(id){
+ const L=[];okSales().filter(s=>s.custId===id).forEach(s=>{L.push({d:s.date,t:s.opening?'Purana udhaar':'Bill '+s.no+' ('+rs(s.total)+')',u:s.pay.udhaar||0,p:0,sid:s.opening?null:s.id})});
+ db.custPay.filter(p=>p.custId===id).forEach(p=>L.push({d:p.date,t:'Paisa mila ('+MODES[p.mode]+')'+(p.note?' — '+p.note:''),u:0,p:p.amt}));
+ db.returns.filter(r=>r.custId===id&&r.mode==='udhaar').forEach(r=>L.push({d:r.date,t:'Wapsi '+r.billNo,u:0,p:r.amt}));
+ return L.sort((a,b)=>a.d<b.d?-1:1);
+}
+function custView(id){
+ const c=C(id),b=custBal(id),L=custLedger(id);let run=0;
+ const msg=`Dear ${c.name},\nThis is a gentle reminder from ${db.settings.name}. Your pending balance is ${rs(b)}. Kindly clear it at your earliest convenience.\nThank you.\n📞 ${db.settings.phone}`;
+ modal(`<div class="row sp"><h3 style="margin:0">${esc(c.name)}</h3><button class="btn s o nf" onclick="closeM()">✕</button></div><div class="mut">${esc(c.phone)} ${c.area?'· '+esc(c.area):''}</div>
+ <div class="stat hero" style="margin:12px 0"><span>Udhaar Baaki</span><b>${rs(b)}</b></div>
+ <div class="grid g2"><button class="btn" onclick="collectForm('${id}')">💵 Paisa Mila</button>${c.phone&&b>0?`<a class="btn g" style="text-align:center;text-decoration:none;line-height:24px" target="_blank" rel="noopener" href="${waLink(c.phone,msg)}">WhatsApp Yaad Dilao</a>`:'<span></span>'}<button class="btn o" onclick="custForm('${id}')">✏️ Badlein</button>${c.phone?`<a class="btn o" style="text-align:center;text-decoration:none;line-height:24px" href="tel:${esc(c.phone)}">📞 Call</a>`:''}</div>
+ <label style="margin-top:14px">Hisaab</label>${L.length?`<table><tr><th>Date</th><th>Detail</th><th class="n">Udhaar</th><th class="n">Jama</th><th class="n">Baaki</th></tr>${L.map(x=>{run+=x.u-x.p;return`<tr ${x.sid?`onclick="receipt('${x.sid}')" style="cursor:pointer"`:''}><td>${fd(x.d)}</td><td>${esc(x.t)}</td><td class="n">${x.u?rs(x.u):''}</td><td class="n ok">${x.p?rs(x.p):''}</td><td class="n">${rs(run)}</td></tr>`}).join('')}</table>`:'<div class="mut">Koi entry nahi</div>'}`);
+}
+function collectForm(id){const b=custBal(id);modal(`<h3>Paisa Mila — ${esc(C(id).name)}</h3><p class="mut">Baaki: ${rs(b)}</p><label>Raqam ₹</label><input id="cp_a" type="number" inputmode="decimal" value="${b>0?b:''}" autofocus><label>Kaise mila</label><select id="cp_m">${opt([['cash','Cash'],['upi','UPI'],['card','Card']])}</select><label>Note</label><input id="cp_n">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="custView('${id}')">Wapas</button><button class="btn" onclick="saveCollect('${id}')">Save</button></div>`)}
+function saveCollect(id){const a=num('cp_a');if(a<=0)return toast('Raqam likhiye');db.custPay.push({id:uid(),date:dstr(),time:tstr(),custId:id,amt:a,mode:val('cp_m'),note:val('cp_n')});log('Udhaar mila '+C(id).name+' '+rs(a));save();toast('Jama ho gaya ✓');custView(id);render()}
+
+/* ============ PURCHASES ============ */
+let pur=null;
+function newPur(){pur={supId:db.suppliers[0]?.id||'',billNo:'',date:dstr(),lines:[],other:'',paid:'',mode:'cash'}}
+V.purchases=()=>{
+ if(vs.nw&&!pur)newPur();
+ if(pur)return purEditor();
+ const m=vs.m||dstr().slice(0,7),[a,b]=monthRange(m);const L=inR(db.purchases,a,b).sort((x,y)=>x.date<y.date?1:-1);
+ return`<div class="row sp"><h2>Kharidari / Maal Aaya</h2><button class="btn s nf" onclick="newPur();render()">+ Nayi Entry</button></div>
+ <div class="row"><input type="month" value="${m}" onchange="vs.m=this.value;render()"><div class="stat"><span>Is mahine kharid</span><b>${rs(sum(L,'total'))}</b></div></div>
+ <div class="card list" style="margin-top:10px">${L.length?L.map(p=>`<div class="it" onclick="purView('${p.id}')"><div><div class="t">${esc(SUP(p.supId)?.name||'-')}</div><div class="mut">${fd(p.date)}${p.billNo?' · Bill '+esc(p.billNo):''} · ${sum(p.items,'qty')} jode</div></div><b>${rs(p.total)}</b></div>`).join(''):'<div class="mut">Is mahine koi kharid nahi.</div>'}</div>`;
+};
+function purEditor(){
+ const tot=r2(sum(pur.lines.map(l=>l.qty*l.rate))+(+pur.other||0));
+ return`<div class="row sp"><h2>Nayi Kharid Entry</h2><button class="btn s o nf" onclick="pur=null;vs.nw=0;render()">Cancel</button></div>
+ <div class="card"><div class="row"><div><label>Supplier *</label><select id="pu_s" onchange="pur.supId=this.value"><option value="">— chuniye —</option>${opt(db.suppliers.map(s=>[s.id,s.name]),pur.supId)}</select></div><div class="nf" style="padding-top:26px"><button class="btn s o" onclick="supForm(null,id=>{pur.supId=id;render()})">+ Naya</button></div></div>
+ <div class="row"><div><label>Supplier Bill No.</label><input value="${esc(pur.billNo)}" oninput="pur.billNo=this.value"></div><div><label>Date</label><input type="date" value="${pur.date}" onchange="pur.date=this.value"></div></div></div>
+ <div class="card"><div class="row sp"><h3 style="margin:0">Maal (${sum(pur.lines,'qty')} jode)</h3><button class="btn s nf" onclick="purLine()">+ Item Jodo</button></div>
+ ${pur.lines.length?`<table style="margin-top:8px"><tr><th>Item</th><th>Sizes</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amt</th><th></th></tr>${pur.lines.map((l,i)=>`<tr><td>${esc(P(l.pid)?.name)}</td><td class="mut">${Object.entries(l.sz).filter(([k,v])=>v>0).map(([k,v])=>esc(k)+':'+v).join(' ')}</td><td class="n">${l.qty}</td><td class="n">${rs(l.rate)}</td><td class="n">${rs(l.qty*l.rate)}</td><td><button class="btn s r" onclick="pur.lines.splice(${i},1);render()">✕</button></td></tr>`).join('')}</table>`:'<p class="mut">"+ Item Jodo" dabaiye. Naya product bhi wahin se bana sakte hain.</p>'}</div>
+ <div class="card"><div class="row"><div><label>Bhada / Other kharcha ₹</label><input type="number" inputmode="decimal" value="${esc(pur.other)}" oninput="pur.other=this.value;$('#pu_t').textContent=rs(sum(pur.lines.map(l=>l.qty*l.rate))+(+this.value||0))"></div><div><label>Kul Bill</label><div class="big" id="pu_t">${rs(tot)}</div></div></div>
+ <div class="row"><div><label>Abhi kitna diya ₹</label><input type="number" inputmode="decimal" value="${esc(pur.paid)}" oninput="pur.paid=this.value" placeholder="0 = sab baaki"></div><div><label>Kaise diya</label><select onchange="pur.mode=this.value">${opt([['cash','Cash (galle se)'],['upi','UPI / Bank']],pur.mode)}</select></div></div>
+ <button class="btn w" style="margin-top:14px" onclick="savePur()">✅ Save — Stock mein jodo</button></div>`;
+}
+function purLine(pid){
+ const ps=db.products.filter(p=>!p.archived).sort((a,b)=>a.name.localeCompare(b.name));
+ modal(`<h3>Item Jodo</h3><div class="row"><div><label>Product</label><select id="pl_p" onchange="purLine(this.value)"><option value="">— chuniye —</option>${opt(ps.map(p=>[p.id,p.name+(p.article?' #'+p.article:'')+(p.color?' · '+p.color:'')]),pid)}</select></div><div class="nf" style="padding-top:26px"><button class="btn s o" onclick="productForm(null,id=>purLine(id))">+ Naya</button></div></div>
+ ${pid?(()=>{const p=P(pid);return`<label>Kharid Rate ₹ (ek joda)</label><input id="pl_r" type="number" inputmode="decimal" value="${p.cost||''}"><label>Har size mein kitne aaye</label><div class="sizeinp">${p.sizeList.map((s,i)=>`<div>${esc(s)}<input type="number" inputmode="numeric" min="0" id="pl_${i}" placeholder="0"></div>`).join('')}</div>
+ <label>Naya size jodna hai? (comma se)</label><input id="pl_ns" placeholder="jaise: 12,13">`})():''}
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="addPurLine('${pid||''}')" ${pid?'':'disabled'}>Jodo</button></div>`);
+}
+function addPurLine(pid){
+ const p=P(pid),rate=num('pl_r');if(rate<=0)return toast('Kharid rate likhiye');
+ const ns=parseSizes(val('pl_ns')).filter(s=>!p.sizeList.includes(s));if(ns.length){p.sizeList.push(...ns);save();return purLine(pid)}
+ const sz={};let q=0;p.sizeList.forEach((s,i)=>{const n=Math.max(0,parseInt(val('pl_'+i))||0);if(n){sz[s]=n;q+=n}});
+ if(!q)return toast('Kam se kam ek size ki quantity likhiye');
+ pur.lines.push({pid,rate,sz,qty:q});closeM();render();
+}
+function savePur(){
+ if(!pur.supId)return toast('Supplier chuniye');if(!pur.lines.length)return toast('Maal jodiye');
+ const total=r2(sum(pur.lines.map(l=>l.qty*l.rate))+(+pur.other||0));const paid=Math.max(0,r2(+pur.paid||0));
+ const items=[];pur.lines.forEach(l=>{const p=P(l.pid);p.cost=l.rate;Object.entries(l.sz).forEach(([s,q])=>{p.sizes[s]=(p.sizes[s]||0)+q;items.push({pid:l.pid,size:s,qty:q,cost:l.rate})})});
+ const rec={id:uid(),date:pur.date,supId:pur.supId,billNo:pur.billNo,items,other:+pur.other||0,total};db.purchases.push(rec);
+ if(paid>0)db.supPay.push({id:uid(),date:pur.date,supId:pur.supId,amt:paid,mode:pur.mode,note:'Kharid ke saath',purId:rec.id});
+ log('Kharid '+(SUP(pur.supId)?.name||'')+' '+rs(total));save();pur=null;vs={};toast('Stock jud gaya ✓');render();
+}
+function purView(id){const p=db.purchases.find(x=>x.id===id);modal(`<div class="row sp"><h3 style="margin:0">${esc(SUP(p.supId)?.name||'')}</h3><button class="btn s o nf" onclick="closeM()">✕</button></div><div class="mut">${fd(p.date)} ${p.billNo?'· Bill '+esc(p.billNo):''}</div>
+ <table style="margin-top:10px"><tr><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th></tr>${p.items.map(i=>`<tr><td>${esc(P(i.pid)?.name)}</td><td>${esc(i.size)}</td><td class="n">${i.qty}</td><td class="n">${rs(i.cost)}</td></tr>`).join('')}${p.other?`<tr><td colspan="3">Bhada / Other</td><td class="n">${rs(p.other)}</td></tr>`:''}<tr class="tot"><td colspan="3">Total</td><td class="n">${rs(p.total)}</td></tr></table>`)}
+
+/* ============ SUPPLIERS ============ */
+V.suppliers=()=>`<div class="row sp"><h2>Suppliers / सप्लायर</h2><button class="btn s nf" onclick="supForm()">+ Supplier</button></div>
+ <div class="stat hero" style="margin-bottom:10px"><span>Kul dena baaki</span><b>${rs(sum(db.suppliers.map(s=>Math.max(0,supBal(s.id)))))}</b></div>
+ <div class="card list">${db.suppliers.length?db.suppliers.map(s=>({s,b:supBal(s.id)})).sort((a,b)=>b.b-a.b).map(x=>`<div class="it" onclick="supView('${x.s.id}')"><div><div class="t">${esc(x.s.name)}</div><div class="mut">${esc(x.s.phone)}${x.s.addr?' · '+esc(x.s.addr):''}</div></div><b class="${x.b>0?'bad':''}">${rs(x.b)}</b></div>`).join(''):'<div class="mut">Koi supplier nahi. "+ Supplier" dabaiye.</div>'}</div>`;
+function supForm(id,cb){const s=id?SUP(id):{name:'',phone:'',addr:'',gst:''};window._scb=cb||null;
+ modal(`<h3>${id?'Supplier Badlein':'Naya Supplier'}</h3><label>Naam / Firm *</label><input id="s_n" value="${esc(s.name)}" autofocus><label>Mobile</label><input id="s_p" inputmode="tel" value="${esc(s.phone)}"><label>Shahar / Pata</label><input id="s_a" value="${esc(s.addr)}"><label>GST No. (optional)</label><input id="s_g" value="${esc(s.gst)}">
+ ${!id?'<label>Purana baaki (unhe dena hai) ₹</label><input id="s_ob" type="number" inputmode="decimal" placeholder="0">':''}
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="saveSup('${id||''}')">Save</button></div>`)}
+function saveSup(id){const n=val('s_n');if(!n)return toast('Naam likhiye');let s;
+ if(id){s=SUP(id);Object.assign(s,{name:n,phone:val('s_p'),addr:val('s_a'),gst:val('s_g')})}
+ else{s={id:uid(),name:n,phone:val('s_p'),addr:val('s_a'),gst:val('s_g')};db.suppliers.push(s);const ob=num('s_ob');if(ob>0)db.purchases.push({id:uid(),date:dstr(),supId:s.id,billNo:'Purana baaki',items:[],other:0,total:ob,opening:true})}
+ log('Supplier save: '+n);save();const cb=window._scb;closeM();if(cb)cb(s.id);else render()}
+function supView(id){
+ const s=SUP(id),b=supBal(id);const L=[];
+ db.purchases.filter(p=>p.supId===id).forEach(p=>L.push({d:p.date,t:p.opening?'Purana baaki':'Kharid'+(p.billNo?' #'+p.billNo:''),a:p.total,p:0}));
+ db.supPay.filter(p=>p.supId===id).forEach(p=>L.push({d:p.date,t:'Payment ('+(MODES[p.mode]||p.mode)+')'+(p.note?' '+p.note:''),a:0,p:p.amt}));
+ db.supRet.filter(p=>p.supId===id).forEach(p=>L.push({d:p.date,t:'Maal wapas: '+p.note+' x'+p.qty,a:0,p:p.amt}));
+ L.sort((a,b)=>a.d<b.d?-1:1);let run=0;
+ modal(`<div class="row sp"><h3 style="margin:0">${esc(s.name)}</h3><button class="btn s o nf" onclick="closeM()">✕</button></div><div class="mut">${esc(s.phone)} ${s.addr?'· '+esc(s.addr):''}${s.gst?' · GST '+esc(s.gst):''}</div>
+ <div class="stat hero" style="margin:12px 0"><span>Dena Baaki</span><b>${rs(b)}</b></div>
+ <div class="grid g2"><button class="btn" onclick="supPayForm('${id}')">💵 Payment Diya</button><button class="btn o" onclick="supForm('${id}',()=>supView('${id}'))">✏️ Badlein</button></div>
+ <label style="margin-top:14px">Hisaab</label>${L.length?`<table><tr><th>Date</th><th>Detail</th><th class="n">Kharid</th><th class="n">Diya</th><th class="n">Baaki</th></tr>${L.map(x=>{run+=x.a-x.p;return`<tr><td>${fd(x.d)}</td><td>${esc(x.t)}</td><td class="n">${x.a?rs(x.a):''}</td><td class="n ok">${x.p?rs(x.p):''}</td><td class="n">${rs(run)}</td></tr>`}).join('')}</table>`:'<div class="mut">Koi entry nahi</div>'}`);
+}
+function supPayForm(id){modal(`<h3>Payment Diya — ${esc(SUP(id).name)}</h3><label>Raqam ₹</label><input id="sp_a" type="number" inputmode="decimal" value="${Math.max(0,supBal(id))||''}" autofocus><label>Kaise</label><select id="sp_m">${opt([['cash','Cash (galle se)'],['upi','UPI / Bank']])}</select><label>Date</label><input id="sp_d" type="date" value="${dstr()}"><label>Note</label><input id="sp_n">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="supView('${id}')">Wapas</button><button class="btn" onclick="saveSupPay('${id}')">Save</button></div>`)}
+function saveSupPay(id){const a=num('sp_a');if(a<=0)return toast('Raqam likhiye');db.supPay.push({id:uid(),date:val('sp_d')||dstr(),supId:id,amt:a,mode:val('sp_m'),note:val('sp_n')});log('Supplier payment '+SUP(id).name+' '+rs(a));save();toast('Save ✓');supView(id);render()}
+
+/* ============ DEMAND & REORDER ============ */
+V.demand=()=>{
+ const tab=vs.t||'reorder';
+ const open=db.demands.filter(d=>d.status==='open').sort((a,b)=>a.date<b.date?1:-1);
+ const head=`<div class="row sp"><h2>Demand & Kya Mangana Hai</h2><button class="btn s nf" onclick="demandForm()">+ Demand</button></div>
+ <div class="tabs"><button class="${tab==='reorder'?'on':''}" onclick="vs.t='reorder';render()">Kya Mangana Hai</button><button class="${tab==='open'?'on':''}" onclick="vs.t='open';render()">Customer Demand (${open.length})</button><button class="${tab==='old'?'on':''}" onclick="vs.t='old';render()">Purani</button></div>`;
+ if(tab==='open'||tab==='old'){const L=tab==='open'?open:db.demands.filter(d=>d.status!=='open').sort((a,b)=>a.date<b.date?1:-1).slice(0,150);
+  const lost=db.demands.filter(d=>d.status==='lost').length;
+  return head+(tab==='old'?`<p class="mut">Customer ko maal nahi mila (lost sale): <b>${lost}</b> baar</p>`:'')+`<div class="card list">${L.length?L.map(d=>`<div class="it" style="cursor:default"><div><div class="t">${esc(d.item)} ${d.size?'· Size '+esc(d.size):''} ${d.color?'· '+esc(d.color):''}</div><div class="mut">${fd(d.date)} · ${esc(d.cat)}${d.budget?' · Budget '+rs(d.budget):''}${d.cname||d.phone?' · '+esc(d.cname)+' '+esc(d.phone):''}${d.note?' · '+esc(d.note):''}</div></div>
+  ${d.status==='open'?`<div class="row nf" style="gap:6px"><button class="btn s" onclick="demSet('${d.id}','done')">Mil Gaya</button><button class="btn s o" onclick="demSet('${d.id}','lost')">Nahi</button></div>`:`<span class="pill ${d.status==='done'?'grn':'red'}">${d.status==='done'?'Mil gaya':'Lost'}</span>`}</div>`).join(''):'<div class="mut">Koi entry nahi.</div>'}</div>`}
+ // reorder
+ const sm=soldMap(30),sm60=soldMap(60);const rows=[];
+ db.products.filter(p=>!p.archived).forEach(p=>p.sizeList.forEach(s=>{const q=p.sizes[s]||0,sold=sm[p.id+'|'+s]||0,sold60=sm60[p.id+'|'+s]||0;
+  let why=null;if(q<=0&&sold60>0)why='Khatam — 60 din mein '+sold60+' bike';else if(q<=0&&(sm60[p.id]||0)>0)why='Size khatam';else if(q>0&&q<=(p.minQty||0))why='Kam bacha ('+q+')';else if(sold>=q&&sold>0)why='Tez bik raha (30 din: '+sold+')';
+  if(why){const need=Math.max((p.minQty||1)*2,sold)-q;if(need>0)rows.push({p,s,q,why,need,pr:q<=0?0:1})}}));
+ rows.sort((a,b)=>a.pr-b.pr||a.p.name.localeCompare(b.p.name));
+ const dg={};open.forEach(d=>{const k=(d.cat||'')+' | '+d.item+(d.size?' size '+d.size:'')+(d.color?' '+d.color:'');dg[k]=(dg[k]||0)+1});
+ window._ro=`*Order List — ${db.settings.name}*\n${fd(dstr())}\n\n`+rows.map(r=>`${r.p.name}${r.p.article?' #'+r.p.article:''}${r.p.color?' ('+r.p.color+')':''} — Size ${r.s}: ${r.need} jode`).join('\n')+(Object.keys(dg).length?'\n\nCustomer demand:\n'+Object.entries(dg).map(([k,v])=>k+' — '+v+' customer').join('\n'):'');
+ return head+`<p class="mut">Yeh list stock, pichhli bikri aur customer demand se apne aap banti hai.</p>
+ <div class="card">${rows.length?`<table><tr><th>Product</th><th>Size</th><th class="n">Abhi</th><th class="n">Mangao</th><th>Kyon</th></tr>${rows.map(r=>`<tr><td>${esc(r.p.name)}${r.p.color?'<br><small class="mut">'+esc(r.p.color)+'</small>':''}</td><td>${esc(r.s)}</td><td class="n">${r.q}</td><td class="n"><b>${r.need}</b></td><td class="mut">${esc(r.why)}</td></tr>`).join('')}</table>`:'<div class="mut">Abhi kuch mangane ki zaroorat nahi dikh rahi.</div>'}</div>
+ ${Object.keys(dg).length?`<div class="card"><h3>Customers kya maang rahe hain</h3><table>${Object.entries(dg).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v} customer</td></tr>`).join('')}</table></div>`:''}
+ <div class="grid g2"><a class="btn g" style="text-align:center;text-decoration:none;line-height:24px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(window._ro)}">WhatsApp par bhejo</a><button class="btn o" onclick="navigator.clipboard&&navigator.clipboard.writeText(window._ro).then(()=>toast('Copy ho gaya'))">📋 Copy</button></div>
+ <div class="card" style="margin-top:12px"><h3>Season yaad rakhein</h3><ul class="mut" style="margin:0;padding-left:18px;line-height:1.6"><li>Shaadi season (Nov–Feb, Apr–Jun): Bridal &amp; Party, Gents formal, Boots</li><li>School khulne se pehle (Mar–Apr, Jun–Jul): School Shoes, Kids</li><li>Garmi (Apr–Jul): Sandals, Chappals</li><li>Sardi (Nov–Jan): Shoes, Boots</li><li>Tyohaar (Diwali, Chhath, Eid): sab category mein naya maal</li></ul></div>`;
+};
+function demandForm(pre={}){
+ modal(`<h3>Customer Demand Likhein</h3><p class="mut">Jo maal customer ne maanga par dukaan mein nahi tha.</p>
+ <label>Kya maanga *</label><input id="d_i" value="${esc(pre.item||'')}" placeholder="jaise: Black school shoe velcro" autofocus>
+ <div class="row"><div><label>Category</label><select id="d_c">${opt(CATS,pre.cat||'Ladies')}</select></div><div><label>Size</label><input id="d_s"></div></div>
+ <div class="row"><div><label>Colour</label><input id="d_co"></div><div><label>Budget ₹</label><input id="d_b" type="number" inputmode="decimal"></div></div>
+ <div class="row"><div><label>Customer Naam</label><input id="d_n"></div><div><label>Mobile</label><input id="d_p" inputmode="tel"></div></div>
+ <label>Note</label><input id="d_no">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="saveDemand()">Save</button></div>`);
+}
+function saveDemand(){const i=val('d_i');if(!i)return toast('Kya maanga, likhiye');db.demands.push({id:uid(),date:dstr(),item:i,cat:val('d_c'),size:val('d_s'),color:val('d_co'),budget:num('d_b'),cname:val('d_n'),phone:val('d_p'),note:val('d_no'),status:'open'});log('Demand: '+i);save();closeM();toast('Demand likh li ✓');render()}
+function demSet(id,st){const d=db.demands.find(x=>x.id===id);d.status=st;d.closed=dstr();save();render()}
+
+/* ============ EXPENSES ============ */
+V.expenses=()=>{
+ const m=vs.m||dstr().slice(0,7),[a,b]=monthRange(m);const E=inR(db.expenses,a,b).sort((x,y)=>x.date<y.date?1:-1);
+ const bc={};E.forEach(e=>bc[e.cat]=(bc[e.cat]||0)+e.amt);
+ return`<div class="row sp"><h2>Kharcha / खर्चा</h2><button class="btn s nf" onclick="expenseForm()">+ Kharcha</button></div>
+ <div class="row"><input type="month" value="${m}" onchange="vs.m=this.value;render()"><div class="stat"><span>Kul kharcha</span><b>${rs(sum(E,'amt'))}</b></div></div>
+ ${Object.keys(bc).length?`<div class="card" style="margin-top:10px"><table>${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${rs(v)}</td></tr>`).join('')}</table></div>`:''}
+ <div class="card list" style="margin-top:10px">${E.length?E.map(e=>`<div class="it" style="cursor:default"><div><div class="t">${esc(e.cat)}</div><div class="mut">${fd(e.date)} · ${MODES[e.mode]||e.mode}${e.note?' · '+esc(e.note):''}</div></div><div class="row nf" style="gap:8px"><b>${rs(e.amt)}</b>${isOwner()?`<button class="btn s o" onclick="ask('Yeh kharcha hata dein?',()=>{db.expenses=db.expenses.filter(x=>x.id!=='${e.id}');log('Kharcha hataya ${rs(e.amt)}');save();render()},'Hatao')">✕</button>`:''}</div></div>`).join(''):'<div class="mut">Is mahine koi kharcha nahi.</div>'}</div>`;
+};
+function expenseForm(){modal(`<h3>Kharcha Likhein</h3><label>Kis cheez ka</label><select id="e_c">${opt(EXCATS)}</select><label>Raqam ₹ *</label><input id="e_a" type="number" inputmode="decimal" autofocus><div class="row"><div><label>Kaise diya</label><select id="e_m">${opt([['cash','Cash (galle se)'],['upi','UPI / Bank']])}</select></div><div><label>Date</label><input id="e_d" type="date" value="${dstr()}"></div></div><label>Note</label><input id="e_n">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="saveExp()">Save</button></div>`)}
+function saveExp(){const a=num('e_a');if(a<=0)return toast('Raqam likhiye');db.expenses.push({id:uid(),date:val('e_d')||dstr(),cat:val('e_c'),amt:a,mode:val('e_m'),note:val('e_n'),by:role});log('Kharcha '+val('e_c')+' '+rs(a));save();closeM();toast('Kharcha save ✓');render()}
+
+/* ============ CASH / DAILY CLOSING ============ */
+V.cash=()=>{
+ const d=vs.d||dstr();const c=cashDay(d);const hist=db.closings.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,15);
+ const S=salesIn(d,d);const upi=sum(S.map(s=>s.pay.upi||0))+sum(db.custPay.filter(p=>p.date===d&&p.mode==='upi'),'amt');const card=sum(S.map(s=>s.pay.card||0));
+ return`<h2>Galla / Daily Closing</h2><input type="date" value="${d}" onchange="vs.d=this.value;render()">
+ <div class="card" style="margin-top:10px"><table>
+ <tr><td>Subah ka cash (opening)</td><td class="n">${rs(c.opening)}</td></tr>
+ <tr><td>+ Cash bikri</td><td class="n ok">${rs(c.sales)}</td></tr>
+ <tr><td>+ Udhaar wasooli (cash)</td><td class="n ok">${rs(c.coll)}</td></tr>
+ <tr><td>− Kharcha (cash)</td><td class="n bad">${rs(c.exp)}</td></tr>
+ <tr><td>− Supplier ko diya (cash)</td><td class="n bad">${rs(c.sup)}</td></tr>
+ <tr><td>− Wapsi mein lautaya (cash)</td><td class="n bad">${rs(c.ref)}</td></tr>
+ <tr><td>− Malik ne nikala</td><td class="n bad">${rs(c.wd)}</td></tr>
+ <tr class="tot"><td>Galle mein hona chahiye</td><td class="n">${rs(c.expected)}</td></tr></table>
+ <p class="mut">Alag se: UPI aaya ${rs(upi)} · Card ${rs(card)}</p>
+ ${isOwner()?`<button class="btn s o" onclick="wdForm('${d}')">💼 Malik ne cash nikala</button>`:''}</div>
+ <div class="card"><h3>Galla ginkar band karein</h3>
+ <div class="row"><div><label>Opening (subah) ₹</label><input id="cl_o" type="number" inputmode="decimal" value="${c.opening}"></div><div><label>Asli gina hua cash ₹</label><input id="cl_c" type="number" inputmode="decimal" value="${c.cl?c.cl.counted:''}" oninput="const o=num('cl_o')-${c.opening};const df=num('cl_c')-(${c.expected}+o);$('#cl_df').innerHTML=this.value===''?'':(Math.abs(df)<0.01?'<span class=ok>Barabar ✓</span>':(df>0?'<span class=ok>Zyada: '+rs(df)+'</span>':'<span class=bad>Kam: '+rs(-df)+'</span>'))"></div></div>
+ <div id="cl_df" style="margin:8px 0;font-weight:800"></div><label>Note</label><input id="cl_n" value="${esc(c.cl?.note||'')}">
+ <button class="btn w" style="margin-top:12px" onclick="saveClosing('${d}')">✅ ${c.cl?'Closing update':'Din band karo'}</button></div>
+ <div class="card"><h3>Pichhli closings</h3>${hist.length?`<table><tr><th>Date</th><th class="n">Hona tha</th><th class="n">Gina</th><th class="n">Farak</th></tr>${hist.map(h=>`<tr><td>${fd(h.date)}</td><td class="n">${rs(h.expected)}</td><td class="n">${rs(h.counted)}</td><td class="n ${Math.abs(h.diff)<0.01?'':h.diff<0?'bad':'ok'}">${rs(h.diff)}</td></tr>`).join('')}</table>`:'<div class="mut">Abhi koi closing nahi.</div>'}</div>`;
+};
+function saveClosing(d){
+ if(val('cl_c')==='')return toast('Gina hua cash likhiye');
+ const ex=db.closings.find(c=>c.date===d);const opening=num('cl_o');
+ if(ex)db.closings=db.closings.filter(c=>c.date!==d);db.closings.push({date:d,opening,counted:0,expected:0,diff:0});
+ const c=cashDay(d);const counted=num('cl_c');const rec=db.closings.find(x=>x.date===d);Object.assign(rec,{expected:c.expected,counted,diff:r2(counted-c.expected),note:val('cl_n'),by:role,at:new Date().toISOString()});
+ log('Closing '+fd(d)+': gina '+rs(counted)+', farak '+rs(rec.diff));save();toast('Din band ✓');render();
+}
+function wdForm(d){modal(`<h3>Malik ne galle se cash nikala</h3><label>Raqam ₹</label><input id="w_a" type="number" inputmode="decimal" autofocus><label>Note</label><input id="w_n" placeholder="ghar ke liye / bank mein jama">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="const a=num('w_a');if(a<=0)return toast('Raqam likhiye');db.withdraw.push({id:uid(),date:'${d}',amt:a,note:val('w_n')});log('Cash nikala '+rs(a));save();closeM();render()">Save</button></div>`)}
+
+/* ============ REPORTS ============ */
+V.reports=()=>{
+ const tab=vs.t||'pl',m=vs.m||dstr().slice(0,7),[a,b]=monthRange(m);
+ const head=`<div class="row sp"><h2>Reports / हिसाब</h2><button class="btn s o nf noprint" onclick="window.print()">🖨️ PDF / Print</button></div>
+ <div class="row noprint"><input type="month" value="${m}" onchange="vs.m=this.value;render()"></div>
+ <div class="tabs noprint" style="margin-top:8px">${[['pl','Profit / Loss'],['sale','Bikri'],['stock','Stock'],['cf','Cashflow'],['yr','Saal']].map(x=>`<button class="${tab===x[0]?'on':''}" onclick="vs.t='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
+ <h3 style="margin-top:6px">${db.settings.name} — ${tab==='stock'?'Stock Report '+fd(dstr()):tab==='yr'?'Saal '+m.slice(0,4):mname(m)}</h3>`;
+ if(tab==='pl'){const r=pnl(a,b);const pm=[a.slice(0,7)];const [pa,pb]=monthRange(addDays(a,-1).slice(0,7));const pr=pnl(pa,pb);
+  return head+`<div class="card"><table>
+  <tr><td>Kul Bikri (MRP par)</td><td class="n">${rs(r.sub)}</td></tr><tr><td>− Discount</td><td class="n">${rs(r.disc)}</td></tr><tr><td>− Wapsi (returns)</td><td class="n">${rs(r.ret)}</td></tr>
+  <tr class="tot"><td>Net Bikri</td><td class="n">${rs(r.net)}</td></tr>${r.gst?`<tr><td>− GST (sarkar ka)</td><td class="n">${rs(r.gst)}</td></tr><tr><td>Bikri GST ke bina</td><td class="n">${rs(r.rev)}</td></tr>`:''}
+  <tr><td>− Bike maal ki kharid keemat</td><td class="n">${rs(r.cogs)}</td></tr><tr class="tot"><td>Gross Munafa</td><td class="n">${rs(r.gp)} <small class="mut">(${r.rev?Math.round(r.gp/r.rev*100):0}%)</small></td></tr>
+  ${Object.entries(r.byCat).map(([k,v])=>`<tr><td>− ${esc(k)}</td><td class="n">${rs(v)}</td></tr>`).join('')}
+  <tr><td>Kul Kharcha</td><td class="n">${rs(r.ex)}</td></tr>
+  <tr class="tot"><td>NET MUNAFA / ${r.np<0?'NUKSAAN':'PROFIT'}</td><td class="n ${r.np<0?'bad':'ok'}" style="font-size:18px">${rs(r.np)}</td></tr></table>
+  <p class="mut">Bills: ${r.bills} · Jode bike: ${r.items} · Pichhla mahina net munafa: ${rs(pr.np)} (${pr.np?((r.np-pr.np)/Math.abs(pr.np)*100).toFixed(0)+'%':'—'} badlav)</p></div>
+  <p class="mut">Note: munafa kharid rate se nikalta hai — product mein sahi kharid rate hona zaroori hai.</p>
+  <div class="grid g2 noprint"><button class="btn o" onclick="expSales('${a}','${b}')">⬇️ Bikri Excel (CSV)</button><button class="btn o" onclick="expExp('${a}','${b}')">⬇️ Kharcha Excel (CSV)</button></div>`}
+ if(tab==='sale'){const S=salesIn(a,b);const cat={},prod={},size={},color={},day={};
+  S.forEach(s=>{day[s.date]=(day[s.date]||0)+s.total;s.items.forEach(i=>{const p=P(i.pid)||{};const rv=lineRev(s,i),pf=rv-i.cost*i.qty;const k=p.cat||'Other';cat[k]=cat[k]||{q:0,a:0,p:0};cat[k].q+=i.qty;cat[k].a+=rv;cat[k].p+=pf;prod[i.pid]=prod[i.pid]||{n:i.name,q:0,a:0,p:0};prod[i.pid].q+=i.qty;prod[i.pid].a+=rv;prod[i.pid].p+=pf;size[i.size]=(size[i.size]||0)+i.qty;if(p.color)color[p.color]=(color[p.color]||0)+i.qty})});
+  const days=+b.slice(8);const mx=Math.max(1,...Object.values(day));const bars=[];for(let i=1;i<=days;i++){const k=m+'-'+pad(i);bars.push(`<div class="${k===dstr()?'today':''}" style="height:${(day[k]||0)/mx*100}%" title="${fd(k)}: ${rs(day[k]||0)}"></div>`)}
+  const tbl=(o,lbl)=>`<table><tr><th>${lbl}</th><th class="n">Jode</th><th class="n">Bikri</th><th class="n">Munafa</th></tr>${Object.values(o).sort((x,y)=>y.a-x.a).map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${x.q}</td><td class="n">${rs(x.a)}</td><td class="n">${rs(x.p)}</td></tr>`).join('')}</table>`;
+  Object.keys(cat).forEach(k=>cat[k].n=k);
+  return head+`<div class="card"><h3>Roz ki bikri</h3><div class="bars">${bars.join('')}</div><div class="row sp mut"><span>1</span><span>${days}</span></div></div>
+  <div class="card"><h3>Category-wise</h3>${Object.keys(cat).length?tbl(cat,'Category'):'<div class="mut">Koi bikri nahi</div>'}</div>
+  <div class="card"><h3>Product-wise</h3>${Object.keys(prod).length?tbl(prod,'Product'):'<div class="mut">Koi bikri nahi</div>'}</div>
+  <div class="grid g2"><div class="card"><h3>Kaun se size bike</h3><table>${Object.entries(size).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<tr><td>Size ${esc(k)}</td><td class="n">${v}</td></tr>`).join('')||'<tr><td class="mut">—</td></tr>'}</table></div><div class="card"><h3>Kaun se colour bike</h3><table>${Object.entries(color).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')||'<tr><td class="mut">—</td></tr>'}</table></div></div>`}
+ if(tab==='stock'){const ps=db.products.filter(p=>!p.archived);const cat={};ps.forEach(p=>{cat[p.cat]=cat[p.cat]||{q:0,c:0,s:0};const q=stockOf(p);cat[p.cat].q+=q;cat[p.cat].c+=q*(p.cost||0);cat[p.cat].s+=q*p.price});
+  const dd=db.settings.dead;const lim=addDays(dstr(),-dd);const dead=ps.filter(p=>stockOf(p)>0&&(lastSold(p.id)||p.created||'0')<lim).map(p=>({p,l:lastSold(p.id),q:stockOf(p)}));
+  return head+`<div class="card"><h3>Stock ki keemat</h3><table><tr><th>Category</th><th class="n">Jode</th><th class="n">Kharid par</th><th class="n">MRP par</th></tr>${Object.entries(cat).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.q}</td><td class="n">${rs(v.c)}</td><td class="n">${rs(v.s)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="n">${sum(Object.values(cat),'q')}</td><td class="n">${rs(sum(Object.values(cat),'c'))}</td><td class="n">${rs(sum(Object.values(cat),'s'))}</td></tr></table></div>
+  <div class="card"><h3>Dead stock — ${dd} din se nahi bika</h3>${dead.length?`<table><tr><th>Product</th><th class="n">Jode</th><th>Aakhri bikri</th><th class="n">Phansa paisa</th></tr>${dead.map(x=>`<tr><td>${esc(x.p.name)}</td><td class="n">${x.q}</td><td>${x.l?fd(x.l):'kabhi nahi'}</td><td class="n">${rs(x.q*(x.p.cost||0))}</td></tr>`).join('')}</table><p class="mut">Sujhav: inpe offer lagaiye ya combo mein bechiye.</p>`:'<div class="mut">Koi dead stock nahi 👍</div>'}</div>
+  <div class="noprint"><button class="btn o" onclick="expStock()">⬇️ Stock Excel (CSV)</button></div>`}
+ if(tab==='cf'){const S=salesIn(a,b);const inn={cash:0,upi:0,card:0};S.forEach(s=>{inn.cash+=s.pay.cash||0;inn.upi+=s.pay.upi||0;inn.card+=s.pay.card||0});
+  const cp=inR(db.custPay,a,b),ex=inR(db.expenses,a,b),sp=inR(db.supPay,a,b),rf=inR(db.returns,a,b).filter(r=>r.mode==='cash'||r.mode==='upi'),wd=inR(db.withdraw,a,b);
+  const tin=inn.cash+inn.upi+inn.card+sum(cp,'amt'),tout=sum(ex,'amt')+sum(sp,'amt')+sum(rf,'amt')+sum(wd,'amt');
+  return head+`<div class="card"><table><tr><th colspan="2">Paisa Aaya</th></tr><tr><td>Bikri — Cash</td><td class="n">${rs(inn.cash)}</td></tr><tr><td>Bikri — UPI</td><td class="n">${rs(inn.upi)}</td></tr><tr><td>Bikri — Card</td><td class="n">${rs(inn.card)}</td></tr><tr><td>Udhaar wasooli</td><td class="n">${rs(sum(cp,'amt'))}</td></tr><tr class="tot"><td>Kul aaya</td><td class="n ok">${rs(tin)}</td></tr>
+  <tr><th colspan="2" style="padding-top:16px">Paisa Gaya</th></tr><tr><td>Kharcha</td><td class="n">${rs(sum(ex,'amt'))}</td></tr><tr><td>Suppliers ko payment</td><td class="n">${rs(sum(sp,'amt'))}</td></tr><tr><td>Wapsi refund</td><td class="n">${rs(sum(rf,'amt'))}</td></tr><tr><td>Malik ne nikala</td><td class="n">${rs(sum(wd,'amt'))}</td></tr><tr class="tot"><td>Kul gaya</td><td class="n bad">${rs(tout)}</td></tr>
+  <tr class="tot"><td>Bacha (aaya − gaya)</td><td class="n ${tin-tout<0?'bad':'ok'}">${rs(tin-tout)}</td></tr></table>
+  <p class="mut">Is mahine naya udhaar diya: ${rs(sum(S.map(s=>s.pay.udhaar||0)))} · Kul udhaar baaki: ${rs(sum(db.customers.map(c=>Math.max(0,custBal(c.id)))))} · Suppliers ko dena: ${rs(sum(db.suppliers.map(s=>Math.max(0,supBal(s.id)))))}</p></div>`}
+ if(tab==='yr'){const y=m.slice(0,4);const rows=[];for(let i=1;i<=12;i++){const mm=y+'-'+pad(i);const[x,z]=monthRange(mm);rows.push({mm,...pnl(x,z)})}
+  return head+`<div class="card"><table><tr><th>Mahina</th><th class="n">Bikri</th><th class="n">Gross</th><th class="n">Kharcha</th><th class="n">Net</th></tr>${rows.map(r=>`<tr><td>${mname(r.mm)}</td><td class="n">${rs(r.net)}</td><td class="n">${rs(r.gp)}</td><td class="n">${rs(r.ex)}</td><td class="n ${r.np<0?'bad':''}">${rs(r.np)}</td></tr>`).join('')}<tr class="tot"><td>Saal</td><td class="n">${rs(sum(rows,'net'))}</td><td class="n">${rs(sum(rows,'gp'))}</td><td class="n">${rs(sum(rows,'ex'))}</td><td class="n">${rs(sum(rows,'np'))}</td></tr></table></div>`}
+ return head;
+};
+function expSales(a,b){const R=[['Bill No','Date','Time','Customer','Phone','Product','Size','Qty','Rate','Line Amount','Bill Discount','Bill Total','Cash','UPI','Card','Udhaar','Status']];
+ db.sales.filter(s=>s.date>=a&&s.date<=b&&!s.opening).forEach(s=>{const c=C(s.custId);s.items.forEach((i,ix)=>R.push([s.no,fd(s.date),s.time,c?.name||'',c?.phone||'',i.name,i.size,i.qty,i.price,i.qty*i.price,ix?'':s.disc,ix?'':s.total,ix?'':s.pay.cash,ix?'':s.pay.upi,ix?'':s.pay.card,ix?'':s.pay.udhaar,s.status]))});
+ db.returns.filter(r=>r.date>=a&&r.date<=b).forEach(r=>R.push([r.billNo,fd(r.date),'','','',r.name,r.size,-r.qty,'',-r.amt,'','','','','','','RETURN ('+r.mode+')']));csv('bikri-'+a+'-se-'+b+'.csv',R)}
+function expExp(a,b){csv('kharcha-'+a+'-se-'+b+'.csv',[['Date','Category','Amount','Mode','Note'],...inR(db.expenses,a,b).map(e=>[fd(e.date),e.cat,e.amt,e.mode,e.note])])}
+function expStock(){const R=[['Product','Category','Brand','Article','Colour','Size','Qty','Kharid Rate','MRP','Value (kharid)']];db.products.filter(p=>!p.archived).forEach(p=>p.sizeList.forEach(s=>R.push([p.name,p.cat,p.brand,p.article,p.color,s,p.sizes[s]||0,p.cost,p.price,(p.sizes[s]||0)*(p.cost||0)])));csv('stock-'+dstr()+'.csv',R)}
+
+/* ============ MORE MENU ============ */
+V.more=()=>`<h2>Aur Options</h2><div class="quick">
+ ${[['bills','🧾','Bill History'],['purchases','📦','Kharidari / Maal Aaya',1],['suppliers','🚚','Suppliers',1],['demand','🗒️','Demand / Kya Mangana'],['expenses','💸','Kharcha'],['cash','💰','Galla / Closing'],['khata','📒','Udhaar Khata'],['reports','📊','Reports / P&L',1],['settings','⚙️','Settings / Backup',1],['help','❓','Kaise Chalayein'],['download','📲','App Download']].filter(x=>!x[3]||isOwner()).map(x=>(x[0]==='download'?`<button onclick="location.href='download.html'"><span class="i">${x[1]}</span>${x[2]}</button>`:`<button onclick="go('${x[0]}')"><span class="i">${x[1]}</span>${x[2]}</button>`)).join('')}</div>
+ <p class="mut" style="margin-top:18px">App ko phone ki home screen par lagane ke liye: Chrome menu (⋮) → "Add to Home screen" / "Install app".</p>`;
+
+/* ============ SETTINGS ============ */
+V.settings=()=>{const s=db.settings;
+ return`<h2>Settings</h2>
+ <div class="card"><h3>Dukaan ki jaankari (bill par chhapti hai)</h3><label>Naam</label><input id="st_n" value="${esc(s.name)}"><label>Pata</label><input id="st_a" value="${esc(s.addr)}"><label>Phone</label><input id="st_p" value="${esc(s.phone)}"><label>Bill ke neeche likha</label><input id="st_f" value="${esc(s.footer)}">
+ <div class="row"><div><label>Staff max discount %</label><input id="st_md" type="number" value="${s.maxDisc}"></div><div><label>Dead stock (din)</label><input id="st_dd" type="number" value="${s.dead}"></div></div>
+ <h3 style="margin-top:16px">GST</h3><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="st_g" style="width:auto" ${s.gst?'checked':''}> GST bill (MRP mein GST shaamil)</label>
+ <label>GSTIN</label><input id="st_gi" value="${esc(s.gstin)}"><div class="row"><div><label>Kam rate %</label><input id="st_gl" type="number" value="${s.gstLow}"></div><div><label>Is keemat tak ₹</label><input id="st_gs" type="number" value="${s.gstSlab}"></div><div><label>Upar rate %</label><input id="st_gh" type="number" value="${s.gstHigh}"></div></div>
+ <p class="mut">GST rate apne CA se confirm karein — yahan badal sakte hain.</p>
+ <button class="btn w" style="margin-top:10px" onclick="saveSettings()">Save</button></div>
+ <div class="card"><h3>PIN</h3><div class="grid g2"><button class="btn o" onclick="pinForm('owner')">Owner PIN badlein</button><button class="btn o" onclick="pinForm('staff')">${s.staffPin?'Staff PIN badlein':'Staff PIN banaiye'}</button>${s.staffPin?`<button class="btn o" onclick="ask('Staff PIN hata dein?',()=>{db.settings.staffPin=null;log('Staff PIN hataya');save();render()})">Staff PIN hatao</button>`:''}</div>
+ <p class="mut">Staff: bill, stock dekhna, udhaar, demand, kharcha. Kharid rate, munafa, reports aur settings nahi dikhte.</p></div>
+ <div class="card"><h3>Backup (bahut zaroori)</h3><p class="mut">Saara data sirf <b>isi phone</b> mein hai. Har hafte backup file download karke WhatsApp/Google Drive par save karein. Phone badle to wahi file "Restore" karein.<br>Aakhri backup: <b>${s.lastBackup?fd(s.lastBackup.slice(0,10)):'kabhi nahi'}</b></p>
+ <div class="grid g2"><button class="btn g" onclick="backup()">💾 Backup Download</button><label class="btn o" style="margin:0;text-align:center;color:var(--m);font-size:16px;line-height:24px">📂 Restore<input type="file" accept=".json,application/json" style="display:none" onchange="restore(this.files[0])"></label>
+ <button class="btn o" onclick="expStock()">⬇️ Stock CSV</button><button class="btn o" onclick="const m=dstr().slice(0,7),[a,b]=monthRange(m);expSales(a,b)">⬇️ Is mahine ki bikri CSV</button></div></div>
+ <div class="card"><h3>Practice / Demo</h3>${s.demo?`<p class="mut">Abhi demo data chal raha hai.</p><button class="btn r w" onclick="ask('Saara demo data hata kar app khaali karein?',()=>{const pin=db.settings.ownerPin,sp=db.settings.staffPin;db=blank();db.settings.ownerPin=pin;db.settings.staffPin=sp;save();toast('Demo hata diya');go('home')},'Hatao')">Demo data hatao — asli kaam shuru</button>`:db.products.length||db.sales.length?'<p class="mut">Asli data maujood hai, isliye demo band hai.</p>':`<p class="mut">Seekhne ke liye kuch sample products aur bills daal sakte hain. Baad mein ek button se hat jaayega.</p><button class="btn o w" onclick="loadDemo()">Demo data daalo</button>`}</div>
+ <div class="card"><h3>Activity Log (kisne kya kiya)</h3><div style="max-height:300px;overflow:auto"><table>${db.log.slice(0,150).map(l=>`<tr><td class="mut" style="white-space:nowrap">${fd(l.t.slice(0,10))} ${new Date(l.t).toTimeString().slice(0,5)}</td><td>${esc(l.u)}</td><td>${esc(l.a)}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3 class="bad">Khatarnak</h3><button class="btn r" onclick="wipeForm()">Saara data mitao</button></div>`;
+};
+function saveSettings(){const s=db.settings;Object.assign(s,{name:val('st_n')||'Hamza Shoe Center',addr:val('st_a'),phone:val('st_p'),footer:val('st_f'),maxDisc:Math.max(0,num('st_md')),dead:Math.max(7,parseInt(val('st_dd'))||90),gst:$('#st_g').checked,gstin:val('st_gi'),gstLow:num('st_gl'),gstHigh:num('st_gh'),gstSlab:num('st_gs')});log('Settings badli');save();toast('Save ✓');render()}
+function pinForm(w){modal(`<h3>${w==='owner'?'Naya Owner PIN':'Staff PIN'}</h3><label>4 digit PIN</label><input id="pn_1" type="password" inputmode="numeric" maxlength="4" autofocus><label>Dobara</label><input id="pn_2" type="password" inputmode="numeric" maxlength="4">
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn" onclick="savePin('${w}')">Save</button></div>`)}
+function savePin(w){const a=val('pn_1'),b=val('pn_2');if(!/^\d{4}$/.test(a))return toast('4 number ka PIN');if(a!==b)return toast('Dono PIN alag hain');const x=h(a);
+ if(w==='owner'&&x===db.settings.staffPin)return toast('Staff PIN se alag rakhein');if(w==='staff'&&x===db.settings.ownerPin)return toast('Owner PIN se alag rakhein');
+ db.settings[w==='owner'?'ownerPin':'staffPin']=x;log((w==='owner'?'Owner':'Staff')+' PIN badla');save();closeM();toast('PIN save ✓');render()}
+function backup(){db.settings.lastBackup=new Date().toISOString();save();dl('hamza-shoe-center-backup-'+dstr()+'.json',JSON.stringify(db),'application/json');log('Backup liya');save();toast('Backup file download ho rahi hai');setTimeout(render,300)}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.v||!Array.isArray(d.products))throw 0;
+ ask(`Backup mein ${d.products.length} products, ${d.sales.length} bills hain. Abhi ka data hata kar yeh backup lagayein?`,()=>{const b=blank();for(const k in b)if(!(k in d))d[k]=b[k];d.settings=Object.assign(b.settings,d.settings);db=d;log('Backup restore kiya');save();toast('Restore ho gaya ✓');role=null;render()},'Restore')}catch(e){toast('Yeh sahi backup file nahi hai')}};r.readAsText(f)}
+function wipeForm(){modal(`<h3 class="bad">Saara data mitayein?</h3><p>Sab products, bills, udhaar, kharcha hamesha ke liye mit jaayenge. Pehle backup le lijiye.</p><label>Pakka karne ke liye <b>MITAO</b> likhiye</label><input id="wp" autofocus>
+ <div class="row" style="margin-top:14px"><button class="btn o" onclick="closeM()">Cancel</button><button class="btn r" onclick="if(val('wp')!=='MITAO')return toast('MITAO likhiye');localStorage.removeItem(KEY);db=blank();role=null;try{sessionStorage.clear()}catch(e){}closeM();render()">Mitao</button></div>`)}
+function loadDemo(){
+ const S=db.settings;const d=blank();d.settings=Object.assign(d.settings,{ownerPin:S.ownerPin,staffPin:S.staffPin,demo:true});db=d;
+ const mk=(name,cat,gen,color,cost,price,sizes,qty)=>{const p={id:uid(),name,cat,gen,brand:'',article:'',color,cost,price,minQty:1,sizeList:sizes.split(','),sizes:{},created:addDays(dstr(),-120)};p.sizeList.forEach((s,i)=>p.sizes[s]=qty[i%qty.length]);db.products.push(p);return p};
+ const ps=[mk('Golden Party Wedge','Bridal & Party','Ladies','Golden',420,799,'3,4,5,6,7,8',[2,3,4,4,2,1]),mk('Crystal Stone Slides','Ladies','Ladies','Transparent',260,499,'4,5,6,7,8',[3,5,4,2,0]),mk('White Neon Sneakers','Sports / Sneakers','Gents','White',520,999,'6,7,8,9,10',[2,3,4,3,1]),mk('Gents Buckle Sandals','Sandals','Gents','Brown',300,599,'6,7,8,9,10,11',[3,4,5,4,2,1]),mk('Black Chelsea Boots','Boots','Gents','Black',750,1499,'7,8,9,10',[1,2,2,1]),mk('School Shoes Velcro','School Shoes','Kids','Black',210,399,'8,9,10,11,12,13,1,2',[4,4,5,5,3,3,2,0]),mk('Daily Chappal','Chappals','Unisex','Blue',70,149,'6,7,8,9,10',[6,8,8,6,4])];
+ const sup={id:uid(),name:'Agra Footwear Traders (demo)',phone:'',addr:'Agra',gst:''};db.suppliers.push(sup);
+ db.purchases.push({id:uid(),date:addDays(dstr(),-25),supId:sup.id,billNo:'D-101',items:[],other:0,total:15000});db.supPay.push({id:uid(),date:addDays(dstr(),-25),supId:sup.id,amt:10000,mode:'upi',note:'demo'});
+ const cu={id:uid(),name:'Ramesh Yadav (demo)',phone:'9000000001',area:'Sikanderpur',created:dstr()};db.customers.push(cu);
+ for(let k=20;k>=0;k--){const dd=addDays(dstr(),-k);const n=1+(k*7)%3;for(let j=0;j<n;j++){const p=ps[(k+j*3)%ps.length];const s=p.sizeList.find(z=>p.sizes[z]>0);if(!s)continue;p.sizes[s]--;const it={pid:p.id,name:p.name,size:s,qty:1,price:p.price,cost:p.cost};const ud=k===3&&j===0;
+  db.sales.push({id:uid(),no:'HSC-'+String(db.settings.nextBill++).padStart(4,'0'),date:dd,time:'1'+(j+1)+':30',items:[it],sub:p.price,disc:0,total:p.price,gst:0,pay:{cash:ud?0:(j%2?0:p.price),upi:ud?0:(j%2?p.price:0),card:0,udhaar:ud?p.price:0},change:0,custId:ud?cu.id:null,by:'owner',status:'ok'})}
+  if(k%5===0)db.expenses.push({id:uid(),date:dd,cat:k===20?'Rent / Kiraya':'Chai / Misc',amt:k===20?3000:120,mode:'cash',note:'demo'})}
+ db.demands.push({id:uid(),date:dstr(),item:'Bridal red heels',cat:'Bridal & Party',size:'5',color:'Red',budget:900,cname:'',phone:'',note:'demo',status:'open'});
+ log('Demo data daala');save();toast('Demo data aa gaya');go('home');
+}
+
+/* ============ HELP ============ */
+V.help=()=>`<div class="card help"><h2>Kaise Chalayein — Aasaan Guide</h2>
+<h3>1. Shuru mein</h3><ol><li><b>Settings</b> mein dukaan ka naam, phone check karein. Staff hai to Staff PIN banaiye.</li><li><b>Stock → + Naya Product</b>: naam, category, kharid rate, bikri rate (MRP), sizes aur har size ki ginti daaliye.</li><li>Ya <b>More → Kharidari</b> se supplier ka bill entry karein — stock apne aap judega.</li></ol>
+<h3>2. Bill banana</h3><ol><li>Neeche beech wala <b>🧾 Bill</b> button dabaiye.</li><li>Product dhoondhein → size chuniye → "Bill mein daalo".</li><li>Payment: "Sab Cash" / "Sab UPI" dabaiye, ya alag-alag likhiye. Udhaar ke liye customer ka mobile zaroori.</li><li>"Bill Banaiye" → Print ya WhatsApp par bhejiye. Stock apne aap kam ho jaata hai.</li></ol>
+<h3>3. Wapsi / Size exchange</h3><ol><li>More → Bill History → bill kholiye → "Wapsi / Exchange".</li><li>Kitne jode wapas aaye likhiye, paisa kaise lautaya chuniye. Exchange ho to phir naya bill banaiye.</li></ol>
+<h3>4. Udhaar</h3><ol><li>Udhaar tab mein sab baaki dikhega. Customer kholkar "Paisa Mila" dabaiye.</li><li>"WhatsApp Yaad Dilao" se message bhejiye.</li></ol>
+<h3>5. Customer ne kuch maanga jo nahi tha</h3><ol><li>Home → "Demand Likho". Phir More → Demand → <b>Kya Mangana Hai</b> list supplier ko WhatsApp kariye.</li></ol>
+<h3>6. Shaam ko galla band</h3><ol><li>Home → "Galla Band". Cash ginkar likhiye. App batayega kam hai ya zyada.</li><li>Dukaan ke kharche (bijli, chai, bhada) "Kharcha" mein roz likhiye.</li></ol>
+<h3>7. Mahine ka munafa</h3><ol><li>More → Reports → Profit / Loss. Mahina chuniye. Print/PDF bhi kar sakte hain.</li></ol>
+<h3>8. Backup — har hafte</h3><ol><li>Settings → Backup Download. File ko WhatsApp (khud ko) ya Google Drive mein rakhiye.</li><li>Data sirf isi phone mein rehta hai — browser ka data clear na karein.</li></ol></div>`;
+
+/* ============ START ============ */
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
