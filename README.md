@@ -1,3 +1,13 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="banner"></p>
+
+<p align="center">
+  <a href="https://hamza-shoe-center-app.netlify.app"><img src="https://img.shields.io/badge/Live_app-Netlify-5ef0ff?style=for-the-badge&labelColor=03050b&logo=netlify&logoColor=white"></a>
+  <img src="https://img.shields.io/badge/Status-in_daily_production-ff4fd8?style=for-the-badge&labelColor=03050b">
+  <img src="https://img.shields.io/badge/PWA-offline--first-9b7bff?style=for-the-badge&labelColor=03050b&logo=pwa&logoColor=white">
+  <img src="https://img.shields.io/badge/Language-Hindi_%C2%B7_Hinglish-5ef0ff?style=for-the-badge&labelColor=03050b">
+  <img src="https://img.shields.io/badge/Android-signed_app-ff4fd8?style=for-the-badge&labelColor=03050b&logo=android&logoColor=white">
+</p>
+
 # Hamza Shoe Center — Dukaan Manager
 
 An offline-first, bilingual (Hindi / Hinglish) retail management app built for a real footwear shop in Sikanderpur, Ballia (UP). It runs the shop day to day: billing, size-wise stock, customer credit (udhaar), purchases, suppliers, expenses, daily cash closing and monthly profit.
@@ -59,4 +69,4 @@ python -m http.server 8000
 
 ## Author
 
-**Arslan Farooqui** — [LinkedIn](https://www.linkedin.com/in/arslan-farooqui-7734a126b)
+**Arslan Farooqui** — [GitHub](https://github.com/arslanfarooqui784-tech) · [LinkedIn](https://www.linkedin.com/in/arslan-farooqui-7734a126b)
